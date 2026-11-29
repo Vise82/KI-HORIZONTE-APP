@@ -137,6 +137,14 @@ const ORGANISATION = {
       "image": ""
     },
     {
+      "name": "A. Treitz",
+      "horizon": "Unterricht",
+      "profile": "",
+      "location": "",
+      "availability": "",
+      "image": ""
+    },
+    {
       "name": "Z. Kossurok",
       "horizon": "Unterricht · Prüfen",
       "profile": "",
@@ -171,6 +179,7 @@ const COACH_A_SELL_PROFILE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-a-sell-profile-
 const COACH_A_SELL_LOCATION_MIGRATION_KEY = `${COACH_STORAGE_KEY}-a-sell-location-v1`;
 const COACH_ADDITIONAL_PROFILES_MIGRATION_KEY = `${COACH_STORAGE_KEY}-additional-profiles-v1`;
 const COACH_M_LOCH_ICH_DENKE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-m-loch-ich-denke-v1`;
+const COACH_A_TREITZ_PROFILE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-a-treitz-profile-v1`;
 
 function normalizeCoachProfiles(value) {
   const source = Array.isArray(value) ? value : (Array.isArray(value?.coaches) ? value.coaches : []);
@@ -207,6 +216,7 @@ function loadCoachProfiles() {
       localStorage.setItem(COACH_A_SELL_PROFILE_MIGRATION_KEY, '1');
       localStorage.setItem(COACH_ADDITIONAL_PROFILES_MIGRATION_KEY, '1');
       localStorage.setItem(COACH_M_LOCH_ICH_DENKE_MIGRATION_KEY, '1');
+      localStorage.setItem(COACH_A_TREITZ_PROFILE_MIGRATION_KEY, '1');
       return defaults;
     }
     const profiles = normalizeCoachProfiles(JSON.parse(raw));
@@ -275,6 +285,18 @@ function loadCoachProfiles() {
       if (defaultCoach && savedCoach) savedCoach.horizon = defaultCoach.horizon;
       localStorage.setItem(COACH_STORAGE_KEY, JSON.stringify({ coaches: profiles }));
       localStorage.setItem(COACH_M_LOCH_ICH_DENKE_MIGRATION_KEY, '1');
+    }
+    if (localStorage.getItem(COACH_A_TREITZ_PROFILE_MIGRATION_KEY) !== '1') {
+      const newCoach = defaults.find(coach => coach.name === 'A. Treitz');
+      const savedCoach = profiles.find(coach => coach.name === 'A. Treitz');
+      const emptyIndex = profiles.findIndex(coach => !coach.name && !coach.profile && !coach.location && !coach.availability && !coach.image && !coach.horizon);
+      if (newCoach && savedCoach) {
+        if (!savedCoach.horizon) savedCoach.horizon = newCoach.horizon;
+      } else if (newCoach && emptyIndex >= 0) {
+        profiles[emptyIndex] = newCoach;
+      }
+      localStorage.setItem(COACH_STORAGE_KEY, JSON.stringify({ coaches: profiles }));
+      localStorage.setItem(COACH_A_TREITZ_PROFILE_MIGRATION_KEY, '1');
     }
     return profiles;
   } catch {
