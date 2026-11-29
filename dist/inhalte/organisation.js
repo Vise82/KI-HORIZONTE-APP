@@ -160,6 +160,14 @@ const ORGANISATION = {
       "availability": "",
       "image": "assets/Bild S. Egler .jpg"
     },
+    {
+      "name": "A. Kubik",
+      "horizon": "Unterricht",
+      "profile": "Meine Rolle:\nIch unterstütze und begleite Euch beim Einsatz von KI zur Entwicklung und Gestaltung von Unterrichtsmaterialien. Gemeinsam entdecken wir Möglichkeiten, wie KI Euch bei der Unterrichtsvorbereitung kreativ, effizient und praxisnah unterstützen kann. Das alles ist angesiedelt im Horizont Unterricht.",
+      "location": "Coachraum",
+      "availability": "",
+      "image": "assets/A.kubik portrait.jpg"
+    },
     ...Array.from({ length: 1 }, () => ({
       "name": "",
       "profile": "",
@@ -178,13 +186,14 @@ const COACH_VSELL_PRUEFEN_MIGRATION_KEY = `${COACH_STORAGE_KEY}-v-sell-pruefen-v
 const COACH_DESCRIPTIONS_MIGRATION_KEY = `${COACH_STORAGE_KEY}-descriptions-v1`;
 const COACH_A_SELL_PROFILE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-a-sell-profile-v1`;
 const COACH_A_SELL_LOCATION_MIGRATION_KEY = `${COACH_STORAGE_KEY}-a-sell-location-v1`;
+const COACH_A_KUBIK_RESTORE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-a-kubik-restore-v1`;
 const COACH_ADDITIONAL_PROFILES_MIGRATION_KEY = `${COACH_STORAGE_KEY}-additional-profiles-v1`;
 const COACH_M_LOCH_ICH_DENKE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-m-loch-ich-denke-v1`;
 const COACH_A_TREITZ_PROFILE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-a-treitz-profile-v1`;
 
 function normalizeCoachProfiles(value) {
   const source = Array.isArray(value) ? value : (Array.isArray(value?.coaches) ? value.coaches : []);
-  const defaults = Array.from({ length: 10 }, () => ({
+  const defaults = Array.from({ length: 11 }, () => ({
     "name": "",
     "profile": "",
     "location": "",
@@ -216,6 +225,7 @@ function loadCoachProfiles() {
       localStorage.setItem(COACH_VSELL_PRUEFEN_MIGRATION_KEY, '1');
       localStorage.setItem(COACH_DESCRIPTIONS_MIGRATION_KEY, '1');
       localStorage.setItem(COACH_A_SELL_PROFILE_MIGRATION_KEY, '1');
+      localStorage.setItem(COACH_A_KUBIK_RESTORE_MIGRATION_KEY, '1');
       localStorage.setItem(COACH_ADDITIONAL_PROFILES_MIGRATION_KEY, '1');
       localStorage.setItem(COACH_M_LOCH_ICH_DENKE_MIGRATION_KEY, '1');
       localStorage.setItem(COACH_A_TREITZ_PROFILE_MIGRATION_KEY, '1');
@@ -249,15 +259,26 @@ function loadCoachProfiles() {
     }
     if (localStorage.getItem(COACH_A_SELL_PROFILE_MIGRATION_KEY) !== '1') {
       const newCoach = defaults.find(coach => coach.name === 'A. Sell');
-      const savedCoach = profiles.find(coach => coach.name === 'A. Kubik' || coach.name === 'A. Sell');
-      if (newCoach && savedCoach) {
-        savedCoach.name = newCoach.name;
-        savedCoach.horizon = newCoach.horizon;
-        savedCoach.profile = newCoach.profile;
-        savedCoach.image = newCoach.image;
+      const savedCoach = profiles.find(coach => coach.name === 'A. Sell');
+      const emptyIndex = profiles.findIndex(coach => !coach.name && !coach.profile && !coach.location && !coach.availability && !coach.image && !coach.horizon);
+      if (newCoach && !savedCoach && emptyIndex >= 0) {
+        profiles[emptyIndex] = newCoach;
       }
       localStorage.setItem(COACH_STORAGE_KEY, JSON.stringify({ coaches: profiles }));
       localStorage.setItem(COACH_A_SELL_PROFILE_MIGRATION_KEY, '1');
+    }
+    if (localStorage.getItem(COACH_A_KUBIK_RESTORE_MIGRATION_KEY) !== '1') {
+      const defaultCoach = defaults.find(coach => coach.name === 'A. Kubik');
+      const savedCoach = profiles.find(coach => coach.name === 'A. Kubik');
+      const emptyIndex = profiles.findIndex(coach => !coach.name && !coach.profile && !coach.location && !coach.availability && !coach.image && !coach.horizon);
+      if (defaultCoach && savedCoach) {
+        if (!savedCoach.horizon) savedCoach.horizon = defaultCoach.horizon;
+        savedCoach.image = defaultCoach.image;
+      } else if (defaultCoach && emptyIndex >= 0) {
+        profiles[emptyIndex] = defaultCoach;
+      }
+      localStorage.setItem(COACH_STORAGE_KEY, JSON.stringify({ coaches: profiles }));
+      localStorage.setItem(COACH_A_KUBIK_RESTORE_MIGRATION_KEY, '1');
     }
     if (localStorage.getItem(COACH_A_SELL_LOCATION_MIGRATION_KEY) !== '1') {
       const savedCoach = profiles.find(coach => coach.name === 'A. Sell');
