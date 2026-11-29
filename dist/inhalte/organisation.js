@@ -104,7 +104,55 @@ const ORGANISATION = {
       "availability": "",
       "image": "assets/Y. Wegmann-Ost.jpg"
     },
-    ...Array.from({ length: 8 }, () => ({
+    {
+      "name": "T. Moseberg",
+      "horizon": "Prüfen",
+      "profile": "",
+      "location": "",
+      "availability": "",
+      "image": ""
+    },
+    {
+      "name": "S. Schön",
+      "horizon": "Unterricht",
+      "profile": "",
+      "location": "",
+      "availability": "",
+      "image": ""
+    },
+    {
+      "name": "M. Loch",
+      "horizon": "Unterricht · Prüfen",
+      "profile": "",
+      "location": "",
+      "availability": "",
+      "image": ""
+    },
+    {
+      "name": "A. Albers",
+      "horizon": "Unterricht",
+      "profile": "",
+      "location": "",
+      "availability": "",
+      "image": ""
+    },
+    {
+      "name": "Z. Kossurok",
+      "horizon": "Unterricht · Prüfen",
+      "profile": "",
+      "location": "",
+      "availability": "",
+      "image": ""
+    },
+    {
+      "name": "S. Egler",
+      "horizon": "Unterricht · Prüfen · Lernen",
+      "profile": "",
+      "location": "",
+      "availability": "",
+      "image": "assets/Bild S. Egler .jpg"
+    },
+    ...Array.from({ length: 1 }, () => ({
       "name": "",
       "profile": "",
       "location": "",
@@ -121,6 +169,7 @@ const COACH_VSELL_PORTRAIT_MIGRATION_KEY = `${COACH_STORAGE_KEY}-v-sell-portrait
 const COACH_DESCRIPTIONS_MIGRATION_KEY = `${COACH_STORAGE_KEY}-descriptions-v1`;
 const COACH_A_SELL_PROFILE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-a-sell-profile-v1`;
 const COACH_A_SELL_LOCATION_MIGRATION_KEY = `${COACH_STORAGE_KEY}-a-sell-location-v1`;
+const COACH_ADDITIONAL_PROFILES_MIGRATION_KEY = `${COACH_STORAGE_KEY}-additional-profiles-v1`;
 
 function normalizeCoachProfiles(value) {
   const source = Array.isArray(value) ? value : (Array.isArray(value?.coaches) ? value.coaches : []);
@@ -155,6 +204,7 @@ function loadCoachProfiles() {
       localStorage.setItem(COACH_VSELL_PORTRAIT_MIGRATION_KEY, '1');
       localStorage.setItem(COACH_DESCRIPTIONS_MIGRATION_KEY, '1');
       localStorage.setItem(COACH_A_SELL_PROFILE_MIGRATION_KEY, '1');
+      localStorage.setItem(COACH_ADDITIONAL_PROFILES_MIGRATION_KEY, '1');
       return defaults;
     }
     const profiles = normalizeCoachProfiles(JSON.parse(raw));
@@ -201,6 +251,21 @@ function loadCoachProfiles() {
       else if (newCoach && !savedCoach && emptyIndex >= 0) profiles[emptyIndex] = newCoach;
       localStorage.setItem(COACH_STORAGE_KEY, JSON.stringify({ coaches: profiles }));
       localStorage.setItem(COACH_WEGMANN_MIGRATION_KEY, '1');
+    }
+    if (localStorage.getItem(COACH_ADDITIONAL_PROFILES_MIGRATION_KEY) !== '1') {
+      const additionalNames = new Set(['T. Moseberg', 'S. Schön', 'M. Loch', 'A. Albers', 'Z. Kossurok', 'S. Egler']);
+      for (const coach of defaults.filter(profile => additionalNames.has(profile.name))) {
+        const savedCoach = profiles.find(profile => profile.name === coach.name);
+        if (savedCoach) {
+          if (!savedCoach.horizon) savedCoach.horizon = coach.horizon;
+          if (!savedCoach.image && coach.image) savedCoach.image = coach.image;
+          continue;
+        }
+        const emptyIndex = profiles.findIndex(profile => !profile.name && !profile.profile && !profile.location && !profile.availability && !profile.image && !profile.horizon);
+        if (emptyIndex >= 0) profiles[emptyIndex] = coach;
+      }
+      localStorage.setItem(COACH_STORAGE_KEY, JSON.stringify({ coaches: profiles }));
+      localStorage.setItem(COACH_ADDITIONAL_PROFILES_MIGRATION_KEY, '1');
     }
     return profiles;
   } catch {
