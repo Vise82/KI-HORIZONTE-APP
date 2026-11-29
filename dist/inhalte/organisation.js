@@ -120,6 +120,7 @@ const COACH_WEGMANN_MIGRATION_KEY = `${COACH_STORAGE_KEY}-y-wegmann-v2`;
 const COACH_VSELL_PORTRAIT_MIGRATION_KEY = `${COACH_STORAGE_KEY}-v-sell-portrait-v1`;
 const COACH_DESCRIPTIONS_MIGRATION_KEY = `${COACH_STORAGE_KEY}-descriptions-v1`;
 const COACH_A_SELL_PROFILE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-a-sell-profile-v1`;
+const COACH_A_SELL_LOCATION_MIGRATION_KEY = `${COACH_STORAGE_KEY}-a-sell-location-v1`;
 
 function normalizeCoachProfiles(value) {
   const source = Array.isArray(value) ? value : (Array.isArray(value?.coaches) ? value.coaches : []);
@@ -185,6 +186,12 @@ function loadCoachProfiles() {
       }
       localStorage.setItem(COACH_STORAGE_KEY, JSON.stringify({ coaches: profiles }));
       localStorage.setItem(COACH_A_SELL_PROFILE_MIGRATION_KEY, '1');
+    }
+    if (localStorage.getItem(COACH_A_SELL_LOCATION_MIGRATION_KEY) !== '1') {
+      const savedCoach = profiles.find(coach => coach.name === 'A. Sell');
+      if (savedCoach) savedCoach.location = 'Coachraum';
+      localStorage.setItem(COACH_STORAGE_KEY, JSON.stringify({ coaches: profiles }));
+      localStorage.setItem(COACH_A_SELL_LOCATION_MIGRATION_KEY, '1');
     }
     if (localStorage.getItem(COACH_WEGMANN_MIGRATION_KEY) !== '1') {
       const newCoach = defaults.find(coach => coach.name === 'Y. Wegmann-Ost');
