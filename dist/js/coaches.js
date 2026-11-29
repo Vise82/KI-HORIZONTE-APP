@@ -16,7 +16,7 @@ function coachLocationMarkup(coach){
 function horizonCoachNamesMarkup(horizon){
   const search = horizon.toLocaleLowerCase('de');
   const names = loadCoachProfiles().filter(coach => coach.name && coach.horizon.toLocaleLowerCase('de').includes(search)).map(coach => esc(coach.name));
-  return names.length ? `<p class="meta horizon-coach-names"><strong>Coaches in diesem Horizont:</strong> ${names.join(' · ')}</p>` : '';
+  return names.length ? `<p class="meta horizon-coach-names"><strong>Coaches in diesem Horizont:</strong> ${names.join(' · ')} · <a href="#coaches">Coachprofile und Räume</a></p>` : '';
 }
 
 function coachNavigationMarkup(){
