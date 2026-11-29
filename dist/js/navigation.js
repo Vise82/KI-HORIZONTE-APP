@@ -72,10 +72,14 @@ function render() {
     return;
   }
   const view = routes[currentRoute]();
+  const horizon = { unterricht: 'Unterricht', lernen: 'Lernen', pruefen: 'Prüfen' }[currentRoute];
+  const viewWithCoaches = horizon
+    ? view.replace(/(<div class="screen-heading">[\s\S]*?<\/div><\/div>)/, (_, heading) => heading + horizonCoachNamesMarkup(horizon))
+    : view;
   const videos = explanationVideoGroups[currentRoute];
   const content = videos
-    ? view.replace(/(<div class="screen-heading">[\s\S]*?<\/div><\/div>)/, (_, heading) => heading + videoLibraryMarkup(videos))
-    : view;
+    ? viewWithCoaches.replace(/(<div class="screen-heading">[\s\S]*?<\/div><\/div>)/, (_, heading) => heading + videoLibraryMarkup(videos))
+    : viewWithCoaches;
   $('#main').innerHTML = viewContext(currentRoute) + content;
   document.querySelectorAll('#main a[href]').forEach(link => {
     const href = link.getAttribute('href') || '';

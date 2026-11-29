@@ -13,6 +13,12 @@ function coachLocationMarkup(coach){
   return coach.name ? `<p class="coach-location"><strong>Hier findet ihr mich</strong><br>${location}</p>` : `<p>${location}</p>`;
 }
 
+function horizonCoachNamesMarkup(horizon){
+  const search = horizon.toLocaleLowerCase('de');
+  const names = loadCoachProfiles().filter(coach => coach.name && coach.horizon.toLocaleLowerCase('de').includes(search)).map(coach => esc(coach.name));
+  return names.length ? `<p class="meta horizon-coach-names"><strong>Coaches in diesem Horizont:</strong> ${names.join(' · ')}</p>` : '';
+}
+
 function coachNavigationMarkup(){
   const groups = [
     { label: 'Veranstaltung', links: [['orientierung', 'Tagesplan & Räume'], ['start', 'Alle Horizonte']] },
