@@ -52,22 +52,22 @@ const ORGANISATION = {
   "phases": [
     {
       "title": "Ankommen & gemeinsames Frühstück",
-      "time": ""
+      "time": "8:30 Uhr"
     },
     {
       "title": "Gemeinsamer Auftakt",
+      "time": "9:00 Uhr"
+    },
+    {
+      "title": "Offene Horizontzeit · individuelle Kaffeezeiten",
       "time": ""
     },
     {
-      "title": "Offene Horizontzeit",
-      "time": ""
+      "title": "Gemeinsames Mittagessen · Personalrat organisiert KSM",
+      "time": "12:30–13:30 Uhr"
     },
     {
-      "title": "Gemeinsames Mittagessen",
-      "time": ""
-    },
-    {
-      "title": "Weiterarbeiten & Fertigstellen · parallel Schulentwicklung · Coachzeit",
+      "title": "Weiterarbeiten & Fertigstellen · Coachzeit",
       "time": ""
     },
     {
@@ -117,6 +117,8 @@ const ORGANISATION = {
 
 const COACH_STORAGE_KEY = 'ki-horizonte-coach-profiles-v1';
 const COACH_WEGMANN_MIGRATION_KEY = `${COACH_STORAGE_KEY}-y-wegmann-v2`;
+const COACH_VSELL_PORTRAIT_MIGRATION_KEY = `${COACH_STORAGE_KEY}-v-sell-portrait-v1`;
+const COACH_DESCRIPTIONS_MIGRATION_KEY = `${COACH_STORAGE_KEY}-descriptions-v1`;
 
 function normalizeCoachProfiles(value) {
   const source = Array.isArray(value) ? value : (Array.isArray(value?.coaches) ? value.coaches : []);
@@ -148,9 +150,28 @@ function loadCoachProfiles() {
     const defaults = normalizeCoachProfiles(ORGANISATION.coaches);
     if (!raw) {
       localStorage.setItem(COACH_WEGMANN_MIGRATION_KEY, '1');
+      localStorage.setItem(COACH_VSELL_PORTRAIT_MIGRATION_KEY, '1');
+      localStorage.setItem(COACH_DESCRIPTIONS_MIGRATION_KEY, '1');
       return defaults;
     }
     const profiles = normalizeCoachProfiles(JSON.parse(raw));
+    if (localStorage.getItem(COACH_VSELL_PORTRAIT_MIGRATION_KEY) !== '1') {
+      const defaultCoach = defaults.find(coach => coach.name === 'V. Sell');
+      const savedCoach = profiles.find(coach => coach.name === 'V. Sell');
+      if (defaultCoach && savedCoach) savedCoach.image = defaultCoach.image;
+      localStorage.setItem(COACH_STORAGE_KEY, JSON.stringify({ coaches: profiles }));
+      localStorage.setItem(COACH_VSELL_PORTRAIT_MIGRATION_KEY, '1');
+    }
+    if (localStorage.getItem(COACH_DESCRIPTIONS_MIGRATION_KEY) !== '1') {
+      for (const profile of profiles) {
+        const defaultCoach = defaults.find(coach => coach.name === profile.name);
+        if (defaultCoach?.profile && (!profile.profile.trim() || profile.profile.trim() === 'Vorhandenes Profil')) {
+          profile.profile = defaultCoach.profile;
+        }
+      }
+      localStorage.setItem(COACH_STORAGE_KEY, JSON.stringify({ coaches: profiles }));
+      localStorage.setItem(COACH_DESCRIPTIONS_MIGRATION_KEY, '1');
+    }
     if (localStorage.getItem(COACH_WEGMANN_MIGRATION_KEY) !== '1') {
       const newCoach = defaults.find(coach => coach.name === 'Y. Wegmann-Ost');
       const savedCoach = profiles.find(coach => coach.name === newCoach?.name);

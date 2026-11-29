@@ -54,7 +54,7 @@ function coachGuidesMarkup(){
 }
 
 function coachExplanationVideoMarkup(){
-  return `<section class="video-library" aria-labelledby="coach-video-title"><div class="video-library-heading"><div class="eyebrow">Nur im geöffneten Coach-Bereich</div><h2 id="coach-video-title">Erklärvideo für Coaches</h2></div><div class="video-library-list"><details class="video-item"><summary>KI HORIZONTE · Coaches</summary><video controls preload="none" playsinline aria-label="Erklärvideo für Coaches"><source src="videos/KI_HORIZONTE_Coach.mp4" type="video/mp4"><p>Dein Browser unterstützt keine MP4-Wiedergabe. <a href="videos/KI_HORIZONTE_Coach.mp4">Video direkt öffnen</a></p></video></details></div></section>`;
+  return `<section class="video-library" aria-labelledby="coach-video-title"><div class="video-library-heading"><div class="eyebrow">Nur im geöffneten Coach-Bereich</div><h2 id="coach-video-title">Erklärvideos</h2></div><div class="video-library-list"><details class="video-item"><summary>KI HORIZONTE · Coaches</summary><video controls preload="none" playsinline aria-label="Erklärvideo für Coaches"><source src="videos/KI_HORIZONTE_Coach.mp4" type="video/mp4"><p>Dein Browser unterstützt keine MP4-Wiedergabe. <a href="videos/KI_HORIZONTE_Coach.mp4">Video direkt öffnen</a></p></video></details><details class="video-item"><summary>Horizont · Schulentwicklung</summary><video controls preload="none" playsinline aria-label="Horizont Schulentwicklung"><source src="videos/Horizont_Schulentwicklung.mp4" type="video/mp4"><p>Dein Browser unterstützt keine MP4-Wiedergabe. <a href="videos/Horizont_Schulentwicklung.mp4">Video direkt öffnen</a></p></video></details></div></section>`;
 }
 
 function coachVibeCodingMarkup(){

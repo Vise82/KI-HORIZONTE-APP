@@ -12,6 +12,8 @@ const routes = {
   ueber: about
 };
 
+const coachOnlyRoutes = new Set(['schulentwicklung', 'momentaufnahme', 'zukunftsatelier', 'logbuch', 'coach-reflexion']);
+
 const explanationVideoGroups = {
   orientierung: [
     { title: 'KI HORIZONTE · Orientierung', src: 'videos/KI_HORIZONTE_Orientierung.mp4' }
@@ -27,9 +29,6 @@ const explanationVideoGroups = {
     { title: 'Prüfen · Täuschungsversuche', src: 'videos/KI_in_der_Schule__Prüfen_Täuschungsversuche.mp4' },
     { title: 'Prüfen · Globale KI-Prüfungsmodelle', src: 'videos/Horizont Prüfen Globale_KI-Prüfungsmodelle.mp4' },
     { title: 'Prüfen · Australien', src: 'videos/KI_HORIZONTE Prüfen___Australien.mp4' }
-  ],
-  schulentwicklung: [
-    { title: 'Horizont · Schulentwicklung', src: 'videos/Horizont_Schulentwicklung.mp4' }
   ]
 };
 
@@ -68,6 +67,10 @@ function viewContext(route) {
 function render() {
   const route = location.hash.slice(1) || 'orientierung';
   const currentRoute = Object.hasOwn(routes, route) ? route : 'start';
+  if (coachOnlyRoutes.has(currentRoute) && !window.__coachEditorOpen) {
+    location.hash = 'coaches';
+    return;
+  }
   const view = routes[currentRoute]();
   const videos = explanationVideoGroups[currentRoute];
   const content = videos
@@ -192,7 +195,8 @@ document.addEventListener('click', async e => {
 
   if (act === 'coach-admin-close') {
     window.__coachEditorOpen = false;
-    render();
+    if (coachOnlyRoutes.has(location.hash.slice(1))) location.hash = 'coaches';
+    else render();
   }
 
   if (act === 'coach-export') {

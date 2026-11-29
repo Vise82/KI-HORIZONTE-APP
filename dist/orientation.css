@@ -14,7 +14,9 @@
 .horizon-choice>summary .room{padding-right:2px;overflow-wrap:anywhere}
 .horizon-choice>summary h3{margin:0}
 .horizon-choice>p{margin:16px 0}
-.phase-tile{min-height:145px}
+.phase-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin-bottom:12px}
+.phase-tile{min-height:0;padding:13px 15px}
+.phase-tile h3{margin:4px 0 0;font-size:19px}
 @media(max-width:650px){
   .orientation-panel>summary{padding:16px 58px 16px 18px}
   .orientation-panel>summary::after{right:16px}
