@@ -1,0 +1,100 @@
+.notes-print-header,
+.notes-print-footer {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 18mm;
+  }
+
+  .notes-page {
+    max-width: none;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .notes-print-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 24px;
+    padding: 0 0 12px;
+    border-bottom: 2px solid #305e62;
+  }
+
+  .notes-print-header img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+  }
+
+  .notes-print-brand {
+    color: #253c40;
+    font: 700 16pt Georgia, serif;
+  }
+
+  .notes-print-header p {
+    margin: 2px 0 0;
+    color: #59696b;
+    font-size: 9pt;
+  }
+
+  .notes-print-header time {
+    margin-left: auto;
+    color: #59696b;
+    font-size: 9pt;
+  }
+
+  .view-context {
+    display: none !important;
+  }
+
+  .notes-page h1 {
+    margin: 0 0 8px;
+    font-size: 26pt;
+  }
+
+  .notes-page > p {
+    margin-bottom: 24px;
+    color: #59696b;
+    font-size: 10pt;
+  }
+
+  .notes-page .work-section {
+    margin: 0 0 12px;
+    padding: 12px 14px;
+    border: 1px solid #d7e0de;
+    border-left: 3px solid #8ba99d;
+    border-radius: 2px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .notes-page .work-section h2 {
+    margin: 0 0 8px;
+    font-size: 15pt;
+  }
+
+  .notes-page .original-text {
+    max-width: none;
+    margin: 0;
+    font: 11pt/1.55 system-ui, -apple-system, sans-serif;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .notes-print-footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 5px 12px;
+    margin-top: 24px;
+    padding-top: 8px;
+    border-top: 1px solid #d7e0de;
+    color: #59696b;
+    font-size: 8.5pt;
+  }
+}
