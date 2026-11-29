@@ -155,10 +155,10 @@ const ORGANISATION = {
     {
       "name": "S. Egler",
       "horizon": "Unterricht · Prüfen · Lernen",
-      "profile": "",
+      "profile": "Neue Ideen entwickeln und Unterricht mal anders gestalten – das macht mir Spaß! 😊 Mit KI entwickle ich gerne Unterrichtsstunden, erstelle Materialien und entdecke kreative Möglichkeiten für den Schulalltag. Dabei bin ich neugierig, was alles möglich ist, und probiere einfach gerne aus. Nicht immer klappt alles auf Anhieb, aber genau das macht es spannend! Sprecht mich bei Fragen gerne an oder berichtet von euren Erfahrungen 😉",
       "location": "",
       "availability": "",
-      "image": "assets/Bild S. Egler .jpg"
+      "image": "assets/Bild_Egler.png"
     },
     {
       "name": "A. Kubik",
@@ -190,6 +190,7 @@ const COACH_A_KUBIK_RESTORE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-a-kubik-restor
 const COACH_ADDITIONAL_PROFILES_MIGRATION_KEY = `${COACH_STORAGE_KEY}-additional-profiles-v1`;
 const COACH_M_LOCH_ICH_DENKE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-m-loch-ich-denke-v1`;
 const COACH_A_TREITZ_PROFILE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-a-treitz-profile-v1`;
+const COACH_S_EGLER_PROFILE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-s-egler-profile-v1`;
 
 function normalizeCoachProfiles(value) {
   const source = Array.isArray(value) ? value : (Array.isArray(value?.coaches) ? value.coaches : []);
@@ -328,6 +329,19 @@ function loadCoachProfiles() {
       }
       localStorage.setItem(COACH_STORAGE_KEY, JSON.stringify({ coaches: profiles }));
       localStorage.setItem(COACH_A_TREITZ_PROFILE_MIGRATION_KEY, '1');
+    }
+    if (localStorage.getItem(COACH_S_EGLER_PROFILE_MIGRATION_KEY) !== '1') {
+      const defaultCoach = defaults.find(coach => coach.name === 'S. Egler');
+      const savedCoach = profiles.find(coach => coach.name === 'S. Egler');
+      const emptyIndex = profiles.findIndex(coach => !coach.name && !coach.profile && !coach.location && !coach.availability && !coach.image && !coach.horizon);
+      if (defaultCoach && savedCoach) {
+        savedCoach.profile = defaultCoach.profile;
+        savedCoach.image = defaultCoach.image;
+      } else if (defaultCoach && emptyIndex >= 0) {
+        profiles[emptyIndex] = defaultCoach;
+      }
+      localStorage.setItem(COACH_STORAGE_KEY, JSON.stringify({ coaches: profiles }));
+      localStorage.setItem(COACH_S_EGLER_PROFILE_MIGRATION_KEY, '1');
     }
     return profiles;
   } catch {
