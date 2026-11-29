@@ -39,6 +39,10 @@ function videoLibraryMarkup(items) {
   }).join('')}</div></section>`;
 }
 
+function horizonMaterialsNoticeMarkup() {
+  return '<div class="mode-note horizon-materials-note">Die Arbeitsmaterialien liegen in kleiner Zahl in den Räumen aus. Eine Kopiervorlage liegt dort ebenfalls bereit; die Materialien kannst du auch als PDF herunterladen.</div>';
+}
+
 for (const id of Object.keys(MODULES)) {
   routes[id] = () => moduleView(id);
 }
@@ -74,7 +78,7 @@ function render() {
   const view = routes[currentRoute]();
   const horizon = { unterricht: 'Unterricht', lernen: 'Lernen', pruefen: 'Prüfen' }[currentRoute];
   const viewWithCoaches = horizon
-    ? view.replace(/(<div class="screen-heading">[\s\S]*?<\/div><\/div>)/, (_, heading) => heading + horizonCoachNamesMarkup(horizon))
+    ? view.replace(/(<div class="screen-heading">[\s\S]*?<\/div><\/div>)/, (_, heading) => heading + horizonCoachNamesMarkup(horizon) + horizonMaterialsNoticeMarkup())
     : view;
   const videos = explanationVideoGroups[currentRoute];
   const content = videos
