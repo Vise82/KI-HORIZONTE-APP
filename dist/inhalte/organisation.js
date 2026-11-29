@@ -82,7 +82,7 @@ const ORGANISATION = {
   "coaches": [
     {
       "name": "V. Sell",
-      "horizon": "Organisation",
+      "horizon": "Organisation · Prüfen",
       "profile": "Madame Prompt… pardon?!\n\n„Eine Unterrichtsidee hätte gereicht.\nDie Bildungsrevolution machen wir nach der Pause.“\n\nMeine Rolle:\nFür alle Horizonte zuständig. Für den Durchblick auch.",
       "location": "Überall und nirgendwo – ich wusele wahrscheinlich gerade irgendwo herum.",
       "availability": "",
@@ -174,6 +174,7 @@ const ORGANISATION = {
 const COACH_STORAGE_KEY = 'ki-horizonte-coach-profiles-v1';
 const COACH_WEGMANN_MIGRATION_KEY = `${COACH_STORAGE_KEY}-y-wegmann-v2`;
 const COACH_VSELL_PORTRAIT_MIGRATION_KEY = `${COACH_STORAGE_KEY}-v-sell-portrait-v1`;
+const COACH_VSELL_PRUEFEN_MIGRATION_KEY = `${COACH_STORAGE_KEY}-v-sell-pruefen-v1`;
 const COACH_DESCRIPTIONS_MIGRATION_KEY = `${COACH_STORAGE_KEY}-descriptions-v1`;
 const COACH_A_SELL_PROFILE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-a-sell-profile-v1`;
 const COACH_A_SELL_LOCATION_MIGRATION_KEY = `${COACH_STORAGE_KEY}-a-sell-location-v1`;
@@ -212,6 +213,7 @@ function loadCoachProfiles() {
     if (!raw) {
       localStorage.setItem(COACH_WEGMANN_MIGRATION_KEY, '1');
       localStorage.setItem(COACH_VSELL_PORTRAIT_MIGRATION_KEY, '1');
+      localStorage.setItem(COACH_VSELL_PRUEFEN_MIGRATION_KEY, '1');
       localStorage.setItem(COACH_DESCRIPTIONS_MIGRATION_KEY, '1');
       localStorage.setItem(COACH_A_SELL_PROFILE_MIGRATION_KEY, '1');
       localStorage.setItem(COACH_ADDITIONAL_PROFILES_MIGRATION_KEY, '1');
@@ -226,6 +228,14 @@ function loadCoachProfiles() {
       if (defaultCoach && savedCoach) savedCoach.image = defaultCoach.image;
       localStorage.setItem(COACH_STORAGE_KEY, JSON.stringify({ coaches: profiles }));
       localStorage.setItem(COACH_VSELL_PORTRAIT_MIGRATION_KEY, '1');
+    }
+    if (localStorage.getItem(COACH_VSELL_PRUEFEN_MIGRATION_KEY) !== '1') {
+      const savedCoach = profiles.find(coach => coach.name === 'V. Sell');
+      if (savedCoach && !savedCoach.horizon.toLocaleLowerCase('de').includes('prüfen')) {
+        savedCoach.horizon += ' · Prüfen';
+      }
+      localStorage.setItem(COACH_STORAGE_KEY, JSON.stringify({ coaches: profiles }));
+      localStorage.setItem(COACH_VSELL_PRUEFEN_MIGRATION_KEY, '1');
     }
     if (localStorage.getItem(COACH_DESCRIPTIONS_MIGRATION_KEY) !== '1') {
       for (const profile of profiles) {
