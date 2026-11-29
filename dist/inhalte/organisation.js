@@ -122,7 +122,7 @@ const ORGANISATION = {
     },
     {
       "name": "M. Loch",
-      "horizon": "Unterricht · Prüfen",
+      "horizon": "Unterricht · Prüfen · LERNEN · ICH DENKE",
       "profile": "",
       "location": "",
       "availability": "",
@@ -170,6 +170,7 @@ const COACH_DESCRIPTIONS_MIGRATION_KEY = `${COACH_STORAGE_KEY}-descriptions-v1`;
 const COACH_A_SELL_PROFILE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-a-sell-profile-v1`;
 const COACH_A_SELL_LOCATION_MIGRATION_KEY = `${COACH_STORAGE_KEY}-a-sell-location-v1`;
 const COACH_ADDITIONAL_PROFILES_MIGRATION_KEY = `${COACH_STORAGE_KEY}-additional-profiles-v1`;
+const COACH_M_LOCH_ICH_DENKE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-m-loch-ich-denke-v1`;
 
 function normalizeCoachProfiles(value) {
   const source = Array.isArray(value) ? value : (Array.isArray(value?.coaches) ? value.coaches : []);
@@ -205,6 +206,7 @@ function loadCoachProfiles() {
       localStorage.setItem(COACH_DESCRIPTIONS_MIGRATION_KEY, '1');
       localStorage.setItem(COACH_A_SELL_PROFILE_MIGRATION_KEY, '1');
       localStorage.setItem(COACH_ADDITIONAL_PROFILES_MIGRATION_KEY, '1');
+      localStorage.setItem(COACH_M_LOCH_ICH_DENKE_MIGRATION_KEY, '1');
       return defaults;
     }
     const profiles = normalizeCoachProfiles(JSON.parse(raw));
@@ -266,6 +268,13 @@ function loadCoachProfiles() {
       }
       localStorage.setItem(COACH_STORAGE_KEY, JSON.stringify({ coaches: profiles }));
       localStorage.setItem(COACH_ADDITIONAL_PROFILES_MIGRATION_KEY, '1');
+    }
+    if (localStorage.getItem(COACH_M_LOCH_ICH_DENKE_MIGRATION_KEY) !== '1') {
+      const defaultCoach = defaults.find(coach => coach.name === 'M. Loch');
+      const savedCoach = profiles.find(coach => coach.name === 'M. Loch');
+      if (defaultCoach && savedCoach) savedCoach.horizon = defaultCoach.horizon;
+      localStorage.setItem(COACH_STORAGE_KEY, JSON.stringify({ coaches: profiles }));
+      localStorage.setItem(COACH_M_LOCH_ICH_DENKE_MIGRATION_KEY, '1');
     }
     return profiles;
   } catch {
