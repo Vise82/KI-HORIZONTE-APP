@@ -107,10 +107,10 @@ const ORGANISATION = {
     {
       "name": "T. Moseberg",
       "horizon": "Prüfen",
-      "profile": "",
-      "location": "",
+      "profile": "Ich beschäftige mich gerne mit den Möglichkeiten, die KI für unseren Schulalltag bietet. Besonders viel Spaß macht es mir, mit KI Lernmaterialien zu entwickeln, Prüfungen zu erstellen und neue Ideen für die Unterrichtsgestaltung auszuprobieren.\n\nAuch für die Prüfungsvorbereitung unserer Schülerinnen und Schüler habe ich bereits versucht eigene KI-Bots zu entwickeln, die sie beim Lernen und Üben unterstützen.\n\nDabei interessiert mich vor allem, wie wir KI sinnvoll und gewinnbringend in unseren Unterricht integrieren können. Ich bin immer offen für neue Ideen, Fragen und einen kollegialen Austausch.\n\nSprecht mich gerne an – ich freue mich darauf, gemeinsam neue Ideen zu entwickeln! 😊",
+      "location": "Coachraum",
       "availability": "",
-      "image": ""
+      "image": "assets/T.Moseberg Portrait.jpg"
     },
     {
       "name": "S. Schön",
@@ -186,6 +186,8 @@ const COACH_VSELL_PRUEFEN_MIGRATION_KEY = `${COACH_STORAGE_KEY}-v-sell-pruefen-v
 const COACH_DESCRIPTIONS_MIGRATION_KEY = `${COACH_STORAGE_KEY}-descriptions-v1`;
 const COACH_A_SELL_PROFILE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-a-sell-profile-v1`;
 const COACH_A_SELL_LOCATION_MIGRATION_KEY = `${COACH_STORAGE_KEY}-a-sell-location-v1`;
+const COACH_T_MOSEBERG_LOCATION_MIGRATION_KEY = `${COACH_STORAGE_KEY}-t-moseberg-location-v1`;
+const COACH_T_MOSEBERG_PROFILE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-t-moseberg-profile-v2`;
 const COACH_A_KUBIK_RESTORE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-a-kubik-restore-v1`;
 const COACH_ADDITIONAL_PROFILES_MIGRATION_KEY = `${COACH_STORAGE_KEY}-additional-profiles-v1`;
 const COACH_M_LOCH_ICH_DENKE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-m-loch-ich-denke-v1`;
@@ -207,7 +209,7 @@ function normalizeCoachProfiles(value) {
     const defaultHorizon = current.horizon ?? (current.name && current.name === ORGANISATION.coaches[index]?.name ? ORGANISATION.coaches[index].horizon : '');
     return {
       "name": String(current.name || '').slice(0, 80),
-      "profile": String(current.profile || '').slice(0, 500),
+      "profile": String(current.profile || '').slice(0, 2000),
       "location": String(current.location || '').slice(0, 120),
       "availability": String(current.availability || '').slice(0, 120),
       "image": String(current.image || '').slice(0, 500),
@@ -296,6 +298,12 @@ function loadCoachProfiles() {
       localStorage.setItem(COACH_STORAGE_KEY, JSON.stringify({ coaches: profiles }));
       localStorage.setItem(COACH_WEGMANN_MIGRATION_KEY, '1');
     }
+    if (localStorage.getItem(COACH_T_MOSEBERG_LOCATION_MIGRATION_KEY) !== '1') {
+      const savedCoach = profiles.find(coach => coach.name === 'T. Moseberg');
+      if (savedCoach) savedCoach.location = 'Coachraum';
+      localStorage.setItem(COACH_STORAGE_KEY, JSON.stringify({ coaches: profiles }));
+      localStorage.setItem(COACH_T_MOSEBERG_LOCATION_MIGRATION_KEY, '1');
+    }
     if (localStorage.getItem(COACH_ADDITIONAL_PROFILES_MIGRATION_KEY) !== '1') {
       const additionalNames = new Set(['T. Moseberg', 'S. Schön', 'M. Loch', 'A. Albers', 'Z. Kossurok', 'S. Egler']);
       for (const coach of defaults.filter(profile => additionalNames.has(profile.name))) {
@@ -342,6 +350,17 @@ function loadCoachProfiles() {
       }
       localStorage.setItem(COACH_STORAGE_KEY, JSON.stringify({ coaches: profiles }));
       localStorage.setItem(COACH_S_EGLER_PROFILE_MIGRATION_KEY, '1');
+    }
+    if (localStorage.getItem(COACH_T_MOSEBERG_PROFILE_MIGRATION_KEY) !== '1') {
+      const savedCoach = profiles.find(coach => coach.name === 'T. Moseberg');
+      const defaultCoach = defaults.find(coach => coach.name === 'T. Moseberg');
+      if (savedCoach && defaultCoach) {
+        savedCoach.profile = defaultCoach.profile;
+        savedCoach.location = defaultCoach.location;
+        savedCoach.image = defaultCoach.image;
+      }
+      localStorage.setItem(COACH_STORAGE_KEY, JSON.stringify({ coaches: profiles }));
+      localStorage.setItem(COACH_T_MOSEBERG_PROFILE_MIGRATION_KEY, '1');
     }
     return profiles;
   } catch {
