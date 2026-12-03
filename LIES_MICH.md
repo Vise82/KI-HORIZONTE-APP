@@ -42,4 +42,4 @@ Bestanden: Syntax aller 19 Skriptdateien, 22 Ansichten, lokale Material-/Bildver
 
 Offen: Browser-Sichtprüfung, responsive Darstellung, Zwischenablage/Downloads/Dateiauswahl im echten Browser, Druck mit langen Eingaben, Tastatur-/Touch-Bedienung, Dienst-iPad und praktischer Coach-Ablauf. Die bereits festgestellten Ausführungs- und Browserbeschränkungen bestehen als Prüfgrenze; sie wurden nicht umgangen. WebMCP ist logisch geprüft, nicht im unterstützten Browserkontext.
 
-Status: Modular umgesetzt, Inhalte eingebunden und technisch teilgeprüft; Bilder aus Originalmaterialien zugeordnet. Noch keine uneingeschränkte digitale Einsatzfreigabe. Coach-Profile und konkrete Räume/Zeiten bleiben offen. Vollständige App-/iPad-Prüfung ist der nächste Schritt.
+Status: Modular umgesetzt, Inhalte eingebunden und technisch teilgeprüft; Bilder aus Originalmaterialien zugeordnet. Noch keine uneingeschränkte digitale Einsatzfreigabe. Die konkreten Räume sind im Raumplan eingetragen; Zeiten und einzelne Coach-Angaben bleiben offen. Vollständige App-/iPad-Prüfung ist der nächste Schritt.

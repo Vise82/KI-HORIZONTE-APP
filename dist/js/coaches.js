@@ -22,8 +22,9 @@ function coachLocationMarkup(coach){
 
 function horizonCoachNamesMarkup(horizon){
   const search = horizon.toLocaleLowerCase('de');
-  const names = loadCoachProfiles().filter(coach => coach.name && coach.horizon.toLocaleLowerCase('de').includes(search)).map(coach => esc(coach.name));
-  return names.length ? `<p class="meta horizon-coach-names"><strong>Coaches in diesem Horizont:</strong> ${names.join(' · ')} · <a href="#coaches">Coachprofile und Räume</a></p>` : '';
+  const coaches = loadCoachProfiles().filter(coach => coach.name && coach.horizon.toLocaleLowerCase('de').includes(search));
+  const entries = coaches.map(coach => `<span class="horizon-coach">${coach.image ? `<img class="horizon-coach-image" src="${esc(coach.image)}" alt="" loading="lazy">` : ''}<span>${esc(coach.name)}</span></span>`).join('');
+  return coaches.length ? `<div class="meta horizon-coaches"><strong>Coaches in diesem Horizont:</strong><div class="horizon-coach-list">${entries}<a class="horizon-coach-link" href="#coaches">Coachprofile und Räume</a></div></div>` : '';
 }
 
 function coachNavigationMarkup(){
@@ -43,7 +44,7 @@ function coachNavigationMarkup(){
       ['momentaufnahme', 'Schulentwicklung · Momentaufnahme'],
       ['zukunftsatelier', 'Schulentwicklung · Zukunftsatelier'],
       ['logbuch', 'Schulentwicklung · Logbuch'],
-      ['selbstlernen', 'Selbstlernen']
+      ['selbstlernen', 'Freiraum · Begleitheft']
     ]},
     { label: 'Begleitung', links: [['coach-reflexion', 'Coach-Rückmeldung'], ['coach-feedback', 'Rückmeldung an die Coaches'], ['speicher', 'Arbeitsstand']] }
   ];
@@ -61,7 +62,7 @@ function coachGuidesMarkup(){
     ['07_PRUEFEN_B_GESTALTEN', 'PRÜFEN · B GESTALTEN', false],
     ['08_PRUEFEN_C_HANDELN', 'PRÜFEN · C HANDELN', false],
     ['09_SCHULENTWICKLUNG', 'SCHULENTWICKLUNG', false],
-    ['10_SELBSTLERNEN', 'SELBSTLERNEN', false]
+    ['10_SELBSTLERNEN', 'FREIRAUM · BEGLEITHEFT', false]
   ];
   return `<section class="coach-guides" aria-labelledby="coach-guides-title"><div class="eyebrow">Nur im geöffneten Coach-Bereich</div><h2 id="coach-guides-title">Anleitungen für die Durchführung</h2><p>Hier findest du die vollständigen Fassungen aus dem Ordner <strong>Coach - Materialien</strong>. Die PDF ist für die Durchführung und den Ausdruck gedacht; die Textfassung lässt sich schnell durchsuchen.</p><div class="coach-guide-list">${guides.map(([id, title, protectedContent]) => `<article class="coach-guide"><div><h3>${esc(title)}</h3>${protectedContent ? '<p class="coach-guide-warning">Enthält geschützte Aufdeckung bzw. Prüfschlüssel.</p>' : '<p class="coach-guide-meta">Durchführung, Coach-Rolle und Kurzcheck</p>'}</div><div class="actions"><a class="button secondary" href="coach-material/${id}.pdf" target="_blank" rel="noopener">PDF öffnen</a><a class="button secondary" href="coach-material/${id}.md" target="_blank" rel="noopener">Text öffnen</a></div></article>`).join('')}</div></section>`;
 }

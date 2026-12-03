@@ -2,18 +2,18 @@
 Fassung 01 | Stand: 16.09.2026 | Für Coaches und Organisation
 Dein Freiraum
 ## 1. Zweck und Ergebnis
-Selbstlernen eröffnet Raum für Grundlagen, Vertiefung und eigenes Interesse. Die Teilnehmenden wählen selbst, was sie verstehen oder weiter erkunden möchten. Ein vollständiger Kursdurchlauf oder ein zusätzliches Produkt ist nicht vorgeschrieben.
-Als Ergebnis kann eine geklärte Frage, eine hilfreiche Erkenntnis, ein erprobter Gedanke oder ein begründeter nächster Lernschritt genügen. Persönliche Notizen sind freiwillig.
+Der Freiraum ist für Teilnehmende gedacht, die mit dem Begleitheft arbeiten möchten. Sie wählen passende Abschnitte und bearbeiten diese in ihrem eigenen Tempo. Ein vollständiger Durchlauf oder ein zusätzliches Produkt ist nicht vorgeschrieben.
+Als Ergebnis kann eine bearbeitete Frage, eine hilfreiche Erkenntnis oder ein nächster Lernschritt genügen. Persönliche Notizen sind freiwillig.
 ## 2. Verbindlicher Rahmen
-Die bereitgestellte App bezeichnet das Modul als „Dein Freiraum“. Sie verweist auf einen freien Arbeitsplatz und stellt das Begleitheft gedruckt sowie als PDF bereit. Gezieltes Nachlesen genügt; ein vollständiger Durchlauf ist nicht erforderlich.
-Selbstlernen ist horizontübergreifend zugänglich und kein verpflichtender Vorkurs. Auch aus den LERNEN-Challenges heraus ist der Wechsel zur eigenen Vertiefung möglich. Es gibt keine zusätzlich festgelegte Bearbeitungsdauer.
+Die App bezeichnet das Modul als „Dein Freiraum“ und stellt das Begleitheft gedruckt sowie als PDF bereit. Teilnehmende können gezielt passende Abschnitte bearbeiten; ein vollständiger Durchlauf ist nicht erforderlich.
+Der Freiraum ist kein verpflichtender Vorkurs. Auch aus den LERNEN-Challenges heraus kann zum Begleitheft gewechselt werden. Es gibt keine zusätzlich festgelegte Bearbeitungsdauer.
 ## 3. Deine Aufgabe als Coach
-Du unterstützt die Orientierung, wenn sie gebraucht wird: Interesse klären, vorhandene Ressourcen finden, einen überschaubaren nächsten Schritt wählen. Du erzeugst weder einen neuen Pflichtkurs noch zusätzliche Aufgaben zur Kontrolle der Teilnehmenden.
+Du unterstützt die Orientierung, wenn sie gebraucht wird: eine passende Frage klären, den relevanten Abschnitt im Begleitheft finden und einen überschaubaren nächsten Schritt wählen. Du erzeugst weder einen neuen Pflichtkurs noch zusätzliche Aufgaben zur Kontrolle der Teilnehmenden.
 Wichtig: Die aktuelle App enthält keinen detaillierten verbindlichen Ablauf eines externen Selbstlernkurses. Die folgenden Begleitungsschritte sind deshalb ausdrücklich Coach-Vorschläge, keine rekonstruierte Kursanleitung.
 ---
 # Vorschlag für die Begleitung
 ## 4. Anliegen kurz klären
-Fragen: „Was möchtest du gerade besser verstehen?“ „Geht es um Grundlagen, eine konkrete Anwendung oder eine vertiefende Frage?“ Eine interessengeleitete Antwort genügt; kein Einstufungstest und keine öffentliche Zuordnung zu Leistungsniveaus.
+Fragen: „Was möchtest du im Begleitheft nachschlagen?“ „Welche Frage soll dir das Heft beantworten?“ Ein passender Abschnitt genügt; kein Einstufungstest und keine öffentliche Zuordnung zu Leistungsniveaus.
 Wenn die Person schon ein klares Vorhaben hat, braucht sie keine zusätzliche Einführung. Bei einem sehr breiten Anliegen gemeinsam eine bearbeitbare Frage auswählen.
 ## 5. Vorhandene Ressource auswählen
 Im gedruckten oder digitalen Begleitheft nach einem passenden Abschnitt suchen. Keine Kapitelnummern oder Kursfunktionen behaupten, die nicht im vorliegenden Material geprüft sind.
@@ -30,14 +30,14 @@ Ein Wechsel ist ein Angebot, keine Verpflichtung. Wer sinnvoll selbstständig ve
 Ergänzender Vorschlag: „Was nimmst du mit?“ oder „Was möchtest du als Nächstes ausprobieren?“ Eine kurze persönliche Notiz genügt. Keine Abgabe, Präsentation oder zusätzliche Reflexionsseite verlangen.
 Der Abschluss muss kein fertiges Unterrichtsprodukt sein. Auch eine präzisere Frage ist ein sinnvoller Arbeitsstand, wenn sie die weitere Beschäftigung erleichtert.
 ## 9. Typische Stolperstellen
-Selbstlernen wird als Ausweichangebot mit geringerem Anspruch dargestellt: den gleichwertigen Freiraum betonen. Eine Person soll erst alle Grundlagen durcharbeiten: gezieltes Interesse und vorhandenes Wissen berücksichtigen.
+Freiraum als Ausweichangebot mit geringerem Anspruch darstellen: die gleichwertige Lernzeit betonen. Das gesamte Begleitheft als Pflichtdurchlauf behandeln: gezielt passende Abschnitte auswählen.
 Fehlender Kurszugang blockiert alles: mit dem verfügbaren Begleitheft beginnen, sofern es zum Anliegen passt. Fehlende Inhalte offen benennen; keine nicht vorhandenen Ressourcen versprechen. Wird eine spezielle Fachfrage nicht geklärt, passende Unterstützung oder einen nächsten Prüfschritt suchen.
 ## 10. Individueller Einstieg
-Das Angebot ist grundsätzlich individuell zugänglich. Später dazukommenden Personen einen freien Arbeitsplatz, das vorhandene Material und die erreichbaren Coaches zeigen. Ein gemeinsamer Einstieg muss hier nicht nachgeholt werden.
+Das Angebot ist grundsätzlich individuell zugänglich. Später dazukommenden Personen Raum 5aF, das Begleitheft und die erreichbaren Coaches zeigen. Ein gemeinsamer Einstieg muss hier nicht nachgeholt werden.
 Bei Zugangsproblemen organisatorisch helfen. Die Person entscheidet weiterhin über ihr Thema und die Dauer innerhalb des Tagesrahmens.
 ## 11. Papier, App und Kurzcheck
-Begleitheft bzw. bereitgestellte Seiten sind die Grundlage. Das vorhandene App-Feld „Das möchte ich verstehen oder weiter erkunden“ kann freiwillige Notizen aufnehmen. Papiernotizen sind gleichwertig; keine doppelte Erfassung.
-Vorher: Materialien tatsächlich vorhanden und auffindbar. Währenddessen: Interesse respektieren und nur bei Bedarf strukturieren. Danach: freiwillige persönliche Sicherung; keine Pflichtabgabe.
+Das Begleitheft ist die Grundlage. Das App-Feld „Diesen Abschnitt oder diese Frage möchte ich bearbeiten“ kann freiwillige Notizen aufnehmen. Papiernotizen sind gleichwertig; keine doppelte Erfassung.
+Vorher: Begleitheft und PDF tatsächlich verfügbar machen. Währenddessen: bei der Auswahl passender Abschnitte unterstützen. Danach: freiwillige persönliche Sicherung; keine Pflichtabgabe.
 ## 12. Quellen und Status
-Desktop-App, dist/inhalte/selbstlernen.js: „Dein Freiraum“ und „Meinem Interesse folgen“; LERNEN_Bildpaket_01/LIES_MICH.txt zur freien Weiterarbeit und zum bestehenden Selbstlernangebot. Keine vollständige externe Kursstruktur wurde als Quelle vorausgesetzt.
-Verbindlich sind Freiwilligkeit, freie Themenwahl und vorhandene Ressourcen. Die Schritte 4–8 und Begleitimpulse sind redaktionell abgeleitete Vorschläge. Konkrete Zugänge und Materialverfügbarkeit sind vor Ort zu prüfen.
+Desktop-App, dist/inhalte/selbstlernen.js: „Dein Freiraum“ und die Arbeit mit dem Begleitheft. Keine vollständige externe Kursstruktur wurde als Quelle vorausgesetzt.
+Verbindlich sind Freiwilligkeit, gezielte Arbeit mit dem verfügbaren Begleitheft und die Wahl passender Abschnitte. Die Schritte 4–8 und Begleitimpulse sind redaktionell abgeleitete Vorschläge. Konkrete Zugänge und Materialverfügbarkeit sind vor Ort zu prüfen.

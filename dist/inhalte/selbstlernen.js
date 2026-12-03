@@ -2,20 +2,18 @@ Object.assign(MODULES, {
   "selbstlernen": {
     "id": "selbstlernen",
     "title": "Dein Freiraum",
-    "intro": "Grundlagen erkunden, vertiefen oder dem eigenen Interesse folgen. Suche dir einen freien Arbeitsplatz. Das Begleitheft steht gedruckt und als PDF zur Verfügung.",
-      "intro": "Erkunde Grundlagen, vertiefe ein Thema oder verfolge eine eigene Frage.",
+    "intro": "Nutze das Begleitheft, um ein Thema gezielt nachzulesen und in deinem Tempo zu bearbeiten. Es liegt gedruckt und als PDF vor.",
     "steps": [
       {
         "id": "interesse",
-        "title": "Meinem Interesse folgen",
-        "body": "Nutze das gedruckte Begleitheft oder öffne die PDF über den Link bei den Materialien. Du kannst gezielt nachlesen; ein vollständiger Durchlauf ist nicht erforderlich.",
-        "note": "Das möchte ich verstehen oder weiter erkunden"
+        "title": "Mit dem Begleitheft arbeiten",
+        "body": "Wähle passende Abschnitte im gedruckten Begleitheft oder öffne die PDF. Du musst das Heft nicht vollständig durcharbeiten.",
+        "note": "Diesen Abschnitt oder diese Frage möchte ich bearbeiten"
       }
     ],
     "resources": [
       {
-        "label": "Begleitheft als PDF ansehen / drucken",
-          "label": "Begleitheft",
+        "label": "Begleitheft ansehen / drucken",
         "url": "assets/Begleitheft.pdf"
       }
     ]

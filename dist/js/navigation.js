@@ -59,7 +59,7 @@ function viewContext(route) {
         : null;
   const labels = {
     unterricht: 'Unterricht', lernen: 'Lernen', pruefen: 'Prüfen',
-    schulentwicklung: 'Schulentwicklung', selbstlernen: 'Selbstlernen',
+    schulentwicklung: 'Schulentwicklung', selbstlernen: 'Freiraum',
     coaches: 'Coaches', speicher: 'Mein Arbeitsstand', notizen: 'Meine Notizen',
     orientierung: 'Tagesplan & Räume', ueber: 'Über diese App',
     'coach-feedback': 'Rückmeldung an die Coaches', 'coach-reflexion': 'Coach-Reflexion'

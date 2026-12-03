@@ -1,32 +1,38 @@
 const ORGANISATION = {
   "rooms": [
     [
-      "A1",
-      "Entdeckerraum",
+      "5b",
+      "Einstieg",
       "LERNEN · gemeinsamer Einstieg",
       ""
     ],
     [
-      "A3",
-      "Denkexpedition",
+      "5c & 7c",
+      "Lernwerkstatt",
       "LERNEN",
       ""
     ],
     [
-      "A2",
-      "Ideenwerft",
+      "6b",
+      "Ideenwerkstatt",
       "UNTERRICHT",
       ""
     ],
     [
-      "B1",
-      "Weitblick",
+      "6c",
+      "Materialwerkstatt",
+      "UNTERRICHT",
+      ""
+    ],
+    [
+      "5d",
+      "Prüfungen weiterdenken",
       "PRÜFEN",
       ""
     ],
     [
-      "B2",
-      "Perspektivwechsel",
+      "5e",
+      "Täuschungsverdacht",
       "PRÜFEN",
       ""
     ],
@@ -37,8 +43,14 @@ const ORGANISATION = {
       ""
     ],
     [
-      "",
-      "Selbstlernen",
+      "5aF",
+      "Offenes KI-Labor",
+      "Funktionsraum",
+      ""
+    ],
+    [
+      "6a",
+      "Coachraum",
       "Funktionsraum",
       ""
     ],
@@ -92,7 +104,7 @@ const ORGANISATION = {
       "name": "A. Sell",
       "horizon": "Prüfen und Lernen",
       "profile": "Ich tüftle gerne mit KI an Unterrichtsideen, Materialien und Lernwegen – manchmal entstehen sogar ganze Lern-Apps. Dabei probiere ich vieles aus, verwerfe einiges und nutze KI als kritischen Sparringspartner, um meinen Unterricht weiterzuentwickeln. 😉 Mich interessiert auch, wie Schülerinnen und Schüler selbst sinnvoll mit KI lernen können. Erfahrungen, Fragen und Austausch sind herzlich willkommen!",
-      "location": "Coachraum",
+      "location": "Coachraum 6a",
       "availability": "",
       "image": "assets/Bitmoji A. Sell.jpg"
     },
@@ -100,7 +112,7 @@ const ORGANISATION = {
       "name": "Y. Wegmann-Ost",
       "horizon": "LERNEN · ICH DENKE",
       "profile": "Ich tüftle gern an Aufgaben, mit denen die Schüler auf unterschiedlichen Lernständen selbstständig loslegen können. Besonders mag ich klare Arbeitsaufträge, bei denen die erste Frage möglichst selten „Was sollen wir machen?“ lautet. Wenn ich KI einsetze, frage ich mich: Wer denkt hier eigentlich gerade mehr nach? Sprecht mich gern mit einer halbfertigen Idee an. Ich tüftle gern mit euch daran, bis sie zu eurer Klasse passt.",
-      "location": "Coachraum",
+      "location": "Coachraum 6a",
       "availability": "",
       "image": "assets/Y. Wegmann-Ost.jpg"
     },
@@ -108,7 +120,7 @@ const ORGANISATION = {
       "name": "T. Moseberg",
       "horizon": "Prüfen",
       "profile": "Ich beschäftige mich gerne mit den Möglichkeiten, die KI für unseren Schulalltag bietet. Besonders viel Spaß macht es mir, mit KI Lernmaterialien zu entwickeln, Prüfungen zu erstellen und neue Ideen für die Unterrichtsgestaltung auszuprobieren.\n\nAuch für die Prüfungsvorbereitung unserer Schülerinnen und Schüler habe ich bereits versucht eigene KI-Bots zu entwickeln, die sie beim Lernen und Üben unterstützen.\n\nDabei interessiert mich vor allem, wie wir KI sinnvoll und gewinnbringend in unseren Unterricht integrieren können. Ich bin immer offen für neue Ideen, Fragen und einen kollegialen Austausch.\n\nSprecht mich gerne an – ich freue mich darauf, gemeinsam neue Ideen zu entwickeln! 😊",
-      "location": "Coachraum",
+      "location": "Coachraum 6a",
       "availability": "",
       "image": "assets/T.Moseberg Portrait.jpg"
     },
@@ -164,7 +176,7 @@ const ORGANISATION = {
       "name": "A. Kubik",
       "horizon": "Unterricht",
       "profile": "Meine Rolle:\nIch unterstütze und begleite Euch beim Einsatz von KI zur Entwicklung und Gestaltung von Unterrichtsmaterialien. Gemeinsam entdecken wir Möglichkeiten, wie KI Euch bei der Unterrichtsvorbereitung kreativ, effizient und praxisnah unterstützen kann. Das alles ist angesiedelt im Horizont Unterricht.",
-      "location": "Coachraum",
+      "location": "Coachraum 6a",
       "availability": "",
       "image": "assets/A.kubik portrait.jpg"
     },
@@ -187,6 +199,7 @@ const COACH_DESCRIPTIONS_MIGRATION_KEY = `${COACH_STORAGE_KEY}-descriptions-v1`;
 const COACH_A_SELL_PROFILE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-a-sell-profile-v1`;
 const COACH_A_SELL_LOCATION_MIGRATION_KEY = `${COACH_STORAGE_KEY}-a-sell-location-v1`;
 const COACH_T_MOSEBERG_LOCATION_MIGRATION_KEY = `${COACH_STORAGE_KEY}-t-moseberg-location-v1`;
+const COACH_ROOM_6A_MIGRATION_KEY = `${COACH_STORAGE_KEY}-room-6a-v1`;
 const COACH_T_MOSEBERG_PROFILE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-t-moseberg-profile-v2`;
 const COACH_A_KUBIK_RESTORE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-a-kubik-restore-v1`;
 const COACH_ADDITIONAL_PROFILES_MIGRATION_KEY = `${COACH_STORAGE_KEY}-additional-profiles-v1`;
@@ -223,6 +236,7 @@ function loadCoachProfiles() {
     const raw = localStorage.getItem(COACH_STORAGE_KEY);
     const defaults = normalizeCoachProfiles(ORGANISATION.coaches);
     if (!raw) {
+      localStorage.setItem(COACH_ROOM_6A_MIGRATION_KEY, '1');
       localStorage.setItem(COACH_WEGMANN_MIGRATION_KEY, '1');
       localStorage.setItem(COACH_VSELL_PORTRAIT_MIGRATION_KEY, '1');
       localStorage.setItem(COACH_VSELL_PRUEFEN_MIGRATION_KEY, '1');
@@ -235,6 +249,13 @@ function loadCoachProfiles() {
       return defaults;
     }
     const profiles = normalizeCoachProfiles(JSON.parse(raw));
+    if (localStorage.getItem(COACH_ROOM_6A_MIGRATION_KEY) !== '1') {
+      for (const profile of profiles) {
+        if (profile.location === 'Coachraum') profile.location = 'Coachraum 6a';
+      }
+      localStorage.setItem(COACH_STORAGE_KEY, JSON.stringify({ coaches: profiles }));
+      localStorage.setItem(COACH_ROOM_6A_MIGRATION_KEY, '1');
+    }
     if (localStorage.getItem(COACH_VSELL_PORTRAIT_MIGRATION_KEY) !== '1') {
       const defaultCoach = defaults.find(coach => coach.name === 'V. Sell');
       const savedCoach = profiles.find(coach => coach.name === 'V. Sell');
@@ -285,7 +306,7 @@ function loadCoachProfiles() {
     }
     if (localStorage.getItem(COACH_A_SELL_LOCATION_MIGRATION_KEY) !== '1') {
       const savedCoach = profiles.find(coach => coach.name === 'A. Sell');
-      if (savedCoach) savedCoach.location = 'Coachraum';
+      if (savedCoach) savedCoach.location = 'Coachraum 6a';
       localStorage.setItem(COACH_STORAGE_KEY, JSON.stringify({ coaches: profiles }));
       localStorage.setItem(COACH_A_SELL_LOCATION_MIGRATION_KEY, '1');
     }
@@ -300,7 +321,7 @@ function loadCoachProfiles() {
     }
     if (localStorage.getItem(COACH_T_MOSEBERG_LOCATION_MIGRATION_KEY) !== '1') {
       const savedCoach = profiles.find(coach => coach.name === 'T. Moseberg');
-      if (savedCoach) savedCoach.location = 'Coachraum';
+      if (savedCoach) savedCoach.location = 'Coachraum 6a';
       localStorage.setItem(COACH_STORAGE_KEY, JSON.stringify({ coaches: profiles }));
       localStorage.setItem(COACH_T_MOSEBERG_LOCATION_MIGRATION_KEY, '1');
     }

@@ -12,7 +12,7 @@ Leitgedanke: Wenn eine Denkleistung gelernt werden soll, darf die KI sie nicht e
 
 ## 2. Einordnung und Rahmen
 
-- Gemeinsamer Einstieg in LERNEN, im Entdeckerraum A1. Die tatsächliche schulische Raumnummer wird organisatorisch ergänzt.
+- Gemeinsamer Einstieg in LERNEN, in Raum 5b.
 
 - Individuelle Fallbearbeitung; gemeinsame kurze Positionierung und Aufdeckung. Keine verpflichtende Gruppenarbeit und keine lange Diskussion.
 

@@ -5,7 +5,7 @@ Dein Unterricht. Dein nächster Schritt.
 Die Teilnehmenden verbessern eine eigene Aufgabe, ein Material oder eine Planung mit KI. Ergebnis ist eine fachlich geprüfte Fassung oder eine begründete Entscheidung, die bisherige Fassung beizubehalten. Ein konkretes Vorhaben genügt.
 Die Qualität der Unterrichtsentscheidung zählt. Eine größere Materialmenge oder schönere Formulierungen sind für sich noch kein didaktischer Gewinn.
 ## 2. Rahmen und Coach-Rolle
-Ideenwerft A2; die tatsächliche Raumnummer wird am Tag zugeordnet. Allein oder gemeinsam arbeiten. Es gibt keine zusätzlich festgelegte Modulzeit. Das eigene Material bleibt der Arbeitsort; der Werkstattbogen bzw. die App hält nur die wichtigsten Entscheidungen fest.
+UNTERRICHT in den Räumen 6b und 6c. Allein oder gemeinsam arbeiten. Es gibt keine zusätzlich festgelegte Modulzeit. Das eigene Material bleibt der Arbeitsort; der Werkstattbogen bzw. die App hält nur die wichtigsten Entscheidungen fest.
 Du hilfst beim Eingrenzen des Vorhabens, beim Vergleich von Vorschlägen und beim fachlichen Gegencheck. Du übernimmst weder die Unterrichtsplanung noch die Entscheidung für die Lehrkraft.
 ## 3. Vorbereitung
 Bereitlegen: persönlicher Werkstattbogen, Tischvorlage „So arbeitest du hier“, „Mit KI weiterarbeiten“ und „Ist es wirklich besser?“. Eigenes Material und nutzbarer KI-Zugang sind erforderlich. Für Grundlagen steht das Begleitheft zur Verfügung.
