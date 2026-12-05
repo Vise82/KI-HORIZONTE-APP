@@ -84,7 +84,7 @@ function render() {
   const content = videos
     ? viewWithCoaches.replace(/(<div class="screen-heading">[\s\S]*?<\/div><\/div>)/, (_, heading) => heading + videoLibraryMarkup(videos))
     : viewWithCoaches;
-  $('#main').innerHTML = viewContext(currentRoute) + content;
+  $('#main').innerHTML = viewContext(currentRoute) + content + (horizon ? horizonChatBottomMarkup() : '');
   document.querySelectorAll('#main a[href]').forEach(link => {
     const href = link.getAttribute('href') || '';
     if (/#page=/i.test(href)) {

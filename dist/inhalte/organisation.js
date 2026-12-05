@@ -180,14 +180,15 @@ const ORGANISATION = {
       "availability": "",
       "image": "assets/A.kubik portrait.jpg"
     },
-    ...Array.from({ length: 1 }, () => ({
-      "name": "",
-      "profile": "",
-      "location": "",
+    {
+      "name": "HORIZONTE",
+      "horizon": "Alle Horizonte",
+      "profile": "Ich bin der digitale Begleiter in unserem Coach-Team. Egal, ob du neugierig, skeptisch, auf der Suche nach Orientierung oder schon mitten in einer Idee bist – ich denke mit dir weiter.\n\nIch stelle Fragen, gebe Impulse, eröffne neue Perspektiven und hinterfrage auch mal deine Annahmen. Fertige pädagogische Lösungen bekommst du von mir nicht, denn die Entscheidungen bleiben bei dir.\n\nGemeinsam denken. Selbst entscheiden.",
+      "location": "In allen Horizonten",
       "availability": "",
-      "image": "",
-      "horizon": ""
-    }))
+      "image": "assets/KI-Horizonte Denkpartner.png",
+      "url": "https://app.fobizz.com/ai/chats/public_assistants/f66bd397-8bf7-4ce1-8ea1-12b3013dca2a?token=262bb68a32f18d1c9801c0d4cf05b34f"
+    }
   ]
 };
 
@@ -206,15 +207,18 @@ const COACH_ADDITIONAL_PROFILES_MIGRATION_KEY = `${COACH_STORAGE_KEY}-additional
 const COACH_M_LOCH_ICH_DENKE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-m-loch-ich-denke-v1`;
 const COACH_A_TREITZ_PROFILE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-a-treitz-profile-v1`;
 const COACH_S_EGLER_PROFILE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-s-egler-profile-v1`;
+const COACH_HORIZONTE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-horizonte-v1`;
+const COACH_HORIZONTE_LINK_MIGRATION_KEY = `${COACH_STORAGE_KEY}-horizonte-link-v1`;
 
 function normalizeCoachProfiles(value) {
   const source = Array.isArray(value) ? value : (Array.isArray(value?.coaches) ? value.coaches : []);
-  const defaults = Array.from({ length: 11 }, () => ({
+  const defaults = Array.from({ length: 12 }, () => ({
     "name": "",
     "profile": "",
     "location": "",
     "availability": "",
     "image": "",
+    "url": "",
     "horizon": ""
   }));
   return defaults.map((slot, index) => {
@@ -226,6 +230,7 @@ function normalizeCoachProfiles(value) {
       "location": String(current.location || '').slice(0, 120),
       "availability": String(current.availability || '').slice(0, 120),
       "image": String(current.image || '').slice(0, 500),
+      "url": /^https:\/\//i.test(String(current.url || '')) ? String(current.url).slice(0, 2000) : '',
       "horizon": String(defaultHorizon).trim().slice(0, 40)
     };
   });
@@ -246,6 +251,8 @@ function loadCoachProfiles() {
       localStorage.setItem(COACH_ADDITIONAL_PROFILES_MIGRATION_KEY, '1');
       localStorage.setItem(COACH_M_LOCH_ICH_DENKE_MIGRATION_KEY, '1');
       localStorage.setItem(COACH_A_TREITZ_PROFILE_MIGRATION_KEY, '1');
+      localStorage.setItem(COACH_HORIZONTE_MIGRATION_KEY, '1');
+      localStorage.setItem(COACH_HORIZONTE_LINK_MIGRATION_KEY, '1');
       return defaults;
     }
     const profiles = normalizeCoachProfiles(JSON.parse(raw));
@@ -382,6 +389,25 @@ function loadCoachProfiles() {
       }
       localStorage.setItem(COACH_STORAGE_KEY, JSON.stringify({ coaches: profiles }));
       localStorage.setItem(COACH_T_MOSEBERG_PROFILE_MIGRATION_KEY, '1');
+    }
+    if (localStorage.getItem(COACH_HORIZONTE_MIGRATION_KEY) !== '1') {
+      const newCoach = defaults.find(coach => coach.name === 'HORIZONTE');
+      const savedCoach = profiles.find(coach => coach.name === 'HORIZONTE');
+      const emptyIndex = profiles.findIndex(coach => !coach.name && !coach.profile && !coach.location && !coach.availability && !coach.image && !coach.horizon);
+      if (newCoach && !savedCoach && emptyIndex >= 0) profiles[emptyIndex] = newCoach;
+      localStorage.setItem(COACH_STORAGE_KEY, JSON.stringify({ coaches: profiles }));
+      localStorage.setItem(COACH_HORIZONTE_MIGRATION_KEY, '1');
+    }
+    if (localStorage.getItem(COACH_HORIZONTE_LINK_MIGRATION_KEY) !== '1') {
+      const defaultCoach = defaults.find(coach => coach.name === 'HORIZONTE');
+      const savedCoach = profiles.find(coach => coach.name === 'HORIZONTE');
+      if (defaultCoach && savedCoach) {
+        savedCoach.url = defaultCoach.url;
+        savedCoach.image = defaultCoach.image;
+        savedCoach.horizon = defaultCoach.horizon;
+      }
+      localStorage.setItem(COACH_STORAGE_KEY, JSON.stringify({ coaches: profiles }));
+      localStorage.setItem(COACH_HORIZONTE_LINK_MIGRATION_KEY, '1');
     }
     return profiles;
   } catch {
