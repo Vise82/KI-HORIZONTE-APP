@@ -7,8 +7,7 @@ function orientation(){
 	];
 	const phaseTones=['blue','','sand','','rose','',''];
 	const roomRows=ORGANISATION.rooms.filter(room=>room[0]).map(room=>{
-		const area=room[2].split(' · ')[0];
-		const horizon=room[0]==='5aF'?'FREIRAUM':room[0]==='6a'?'BEGLEITUNG':area;
+		const horizon=room[0]==='5aF'?'FREIRAUM':room[0]==='6a'?'BEGLEITUNG':room[2];
 		return `<tr><td>${esc(room[0])}</td><td>${esc(horizon)}</td><td>${esc(room[1])}</td></tr>`;
 	}).join('');
 	return `<div class="screen-heading">${visual('karte')}<div><div class="eyebrow">Orientierung</div><h1>Unser Tag – mit Raum für deinen Weg</h1><p>Einige Uhrzeiten stehen bereits fest; weitere Uhrzeiten geben wir am Tag bekannt.</p></div></div>
@@ -17,7 +16,7 @@ function orientation(){
 			<div class="orientation-panel-content"><div class="grid phase-grid">${ORGANISATION.phases.map((phase,index)=>`<article class="horizon phase-tile${phaseTones[index]?' '+phaseTones[index]:''}"><div class="room">Phase ${index+1}${phase.time?' · '+esc(phase.time):''}</div><h3>${esc(phase.title)}</h3></article>`).join('')}</div><p>Pausen nimmst du nach Bedarf. Deinen Arbeitsstand kannst du während der Arbeit sichern.</p></div>
 		</details>
 		<details class="orientation-panel horizon" name="orientation-panels">
-			<summary><span class="room">${roomRows?ORGANISATION.rooms.filter(room=>room[0]).length:0} Räume</span><h2>Raumplan</h2></summary>
+			<summary><span class="room">${ORGANISATION.rooms.filter(room=>room[0]).reduce((count,room)=>count+room[0].split(' & ').length,0)} Räume</span><h2>Raumplan</h2></summary>
 			<div class="orientation-panel-content"><table aria-label="Raumplan"><thead><tr><th scope="col">Raum</th><th scope="col">Bereich</th><th scope="col">Bezeichnung</th></tr></thead><tbody>${roomRows}</tbody></table></div>
 		</details>
 		<details class="orientation-panel horizon" name="orientation-panels">

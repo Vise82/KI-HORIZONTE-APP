@@ -2,49 +2,43 @@ const ORGANISATION = {
   "rooms": [
     [
       "5b",
-      "Einstieg",
+      "Entdeckerraum",
       "LERNEN · gemeinsamer Einstieg",
       ""
     ],
     [
       "5c & 7c",
-      "Lernwerkstatt",
+      "Denkexpedition",
       "LERNEN",
       ""
     ],
     [
       "6b",
-      "Ideenwerkstatt",
-      "UNTERRICHT",
+      "Ideenwerft",
+      "UNTERRICHT · Ideen entwickeln",
       ""
     ],
     [
       "6c",
-      "Materialwerkstatt",
-      "UNTERRICHT",
+      "Ideenwerft",
+      "UNTERRICHT · Material erarbeiten",
       ""
     ],
     [
       "5d",
-      "Prüfungen weiterdenken",
-      "PRÜFEN",
+      "Weitblick",
+      "PRÜFEN · A/B",
       ""
     ],
     [
       "5e",
-      "Täuschungsverdacht",
-      "PRÜFEN",
-      ""
-    ],
-    [
-      "C",
-      "Zukunftsatelier",
-      "SCHULENTWICKLUNG",
+      "Perspektivwechsel",
+      "PRÜFEN · C",
       ""
     ],
     [
       "5aF",
-      "Offenes KI-Labor",
+      "Selbstlernen",
       "Funktionsraum",
       ""
     ],
@@ -159,7 +153,7 @@ const ORGANISATION = {
     {
       "name": "Z. Kossurok",
       "horizon": "Unterricht · Prüfen",
-      "profile": "Ich nutze KI regelmäßig bei der Unterrichtsvorbereitung, um Unterrichtseinheiten zu durchdenken, Arbeitsblätter und Präsentationen passend zum Stundenverlauf zu gestalten oder Leistungsnachweise zu entwickeln. Außerdem teste ich gerne, wie sich KI im Unterricht selbst einsetzen lässt, etwa zur Förderung der Schreibkompetenz als Schreibcoach. Am spannendsten finde ich es, KI als kritisches Gegenüber zu nutzen. Nicht jeder Vorschlag überzeugt, aber beim Abwägen entsteht oft eine bessere Idee. Sprecht mich gerne an, ob mit einer Frage, einer halbfertigen Idee oder einem Tipp für mich. Ich freue mich auf den Austausch 😊",
+      "profile": "Ich nutze KI regelmäßig, um Unterricht vorzubereiten, Materialien zu gestalten und Leistungsnachweise zu entwickeln. Außerdem teste ich gerne, wie sie sich im Unterricht selbst einsetzen lässt. Am spannendsten finde ich es, KI als kritisches Gegenüber zu nutzen: Nicht jeder Vorschlag überzeugt, aber beim Abwägen entsteht oft eine bessere Idee. Sprecht mich gerne an, mit einer Frage, einer halbfertigen Idee oder einem Tipp für mich. Ich freue mich auf den Austausch 😊",
       "location": "",
       "availability": "",
       "image": "assets/Z.Kossurok.JPG"
@@ -207,7 +201,7 @@ const COACH_ADDITIONAL_PROFILES_MIGRATION_KEY = `${COACH_STORAGE_KEY}-additional
 const COACH_M_LOCH_ICH_DENKE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-m-loch-ich-denke-v1`;
 const COACH_A_TREITZ_PROFILE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-a-treitz-profile-v1`;
 const COACH_S_EGLER_PROFILE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-s-egler-profile-v1`;
-const COACH_Z_KOSSUROK_PROFILE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-z-kossurok-profile-v1`;
+const COACH_Z_KOSSUROK_PROFILE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-z-kossurok-profile-v2`;
 const COACH_HORIZONTE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-horizonte-v1`;
 const COACH_HORIZONTE_LINK_MIGRATION_KEY = `${COACH_STORAGE_KEY}-horizonte-link-v1`;
 
@@ -384,8 +378,9 @@ function loadCoachProfiles() {
     if (localStorage.getItem(COACH_Z_KOSSUROK_PROFILE_MIGRATION_KEY) !== '1') {
       const defaultCoach = defaults.find(coach => coach.name === 'Z. Kossurok');
       const savedCoach = profiles.find(coach => coach.name === 'Z. Kossurok');
+      const previousProfile = 'Ich nutze KI regelmäßig bei der Unterrichtsvorbereitung, um Unterrichtseinheiten zu durchdenken, Arbeitsblätter und Präsentationen passend zum Stundenverlauf zu gestalten oder Leistungsnachweise zu entwickeln. Außerdem teste ich gerne, wie sich KI im Unterricht selbst einsetzen lässt, etwa zur Förderung der Schreibkompetenz als Schreibcoach. Am spannendsten finde ich es, KI als kritisches Gegenüber zu nutzen. Nicht jeder Vorschlag überzeugt, aber beim Abwägen entsteht oft eine bessere Idee. Sprecht mich gerne an, ob mit einer Frage, einer halbfertigen Idee oder einem Tipp für mich. Ich freue mich auf den Austausch 😊';
       if (defaultCoach && savedCoach) {
-        if (!savedCoach.profile.trim()) savedCoach.profile = defaultCoach.profile;
+        if (!savedCoach.profile.trim() || savedCoach.profile === previousProfile) savedCoach.profile = defaultCoach.profile;
         if (!savedCoach.image.trim()) savedCoach.image = defaultCoach.image;
       }
       localStorage.setItem(COACH_STORAGE_KEY, JSON.stringify({ coaches: profiles }));
