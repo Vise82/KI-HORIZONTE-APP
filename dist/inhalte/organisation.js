@@ -159,10 +159,10 @@ const ORGANISATION = {
     {
       "name": "Z. Kossurok",
       "horizon": "Unterricht · Prüfen",
-      "profile": "",
+      "profile": "Ich nutze KI regelmäßig bei der Unterrichtsvorbereitung, um Unterrichtseinheiten zu durchdenken, Arbeitsblätter und Präsentationen passend zum Stundenverlauf zu gestalten oder Leistungsnachweise zu entwickeln. Außerdem teste ich gerne, wie sich KI im Unterricht selbst einsetzen lässt, etwa zur Förderung der Schreibkompetenz als Schreibcoach. Am spannendsten finde ich es, KI als kritisches Gegenüber zu nutzen. Nicht jeder Vorschlag überzeugt, aber beim Abwägen entsteht oft eine bessere Idee. Sprecht mich gerne an, ob mit einer Frage, einer halbfertigen Idee oder einem Tipp für mich. Ich freue mich auf den Austausch 😊",
       "location": "",
       "availability": "",
-      "image": ""
+      "image": "assets/Z.Kossurok.JPG"
     },
     {
       "name": "S. Egler",
@@ -207,6 +207,7 @@ const COACH_ADDITIONAL_PROFILES_MIGRATION_KEY = `${COACH_STORAGE_KEY}-additional
 const COACH_M_LOCH_ICH_DENKE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-m-loch-ich-denke-v1`;
 const COACH_A_TREITZ_PROFILE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-a-treitz-profile-v1`;
 const COACH_S_EGLER_PROFILE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-s-egler-profile-v1`;
+const COACH_Z_KOSSUROK_PROFILE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-z-kossurok-profile-v1`;
 const COACH_HORIZONTE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-horizonte-v1`;
 const COACH_HORIZONTE_LINK_MIGRATION_KEY = `${COACH_STORAGE_KEY}-horizonte-link-v1`;
 
@@ -251,6 +252,7 @@ function loadCoachProfiles() {
       localStorage.setItem(COACH_ADDITIONAL_PROFILES_MIGRATION_KEY, '1');
       localStorage.setItem(COACH_M_LOCH_ICH_DENKE_MIGRATION_KEY, '1');
       localStorage.setItem(COACH_A_TREITZ_PROFILE_MIGRATION_KEY, '1');
+      localStorage.setItem(COACH_Z_KOSSUROK_PROFILE_MIGRATION_KEY, '1');
       localStorage.setItem(COACH_HORIZONTE_MIGRATION_KEY, '1');
       localStorage.setItem(COACH_HORIZONTE_LINK_MIGRATION_KEY, '1');
       return defaults;
@@ -378,6 +380,16 @@ function loadCoachProfiles() {
       }
       localStorage.setItem(COACH_STORAGE_KEY, JSON.stringify({ coaches: profiles }));
       localStorage.setItem(COACH_S_EGLER_PROFILE_MIGRATION_KEY, '1');
+    }
+    if (localStorage.getItem(COACH_Z_KOSSUROK_PROFILE_MIGRATION_KEY) !== '1') {
+      const defaultCoach = defaults.find(coach => coach.name === 'Z. Kossurok');
+      const savedCoach = profiles.find(coach => coach.name === 'Z. Kossurok');
+      if (defaultCoach && savedCoach) {
+        if (!savedCoach.profile.trim()) savedCoach.profile = defaultCoach.profile;
+        if (!savedCoach.image.trim()) savedCoach.image = defaultCoach.image;
+      }
+      localStorage.setItem(COACH_STORAGE_KEY, JSON.stringify({ coaches: profiles }));
+      localStorage.setItem(COACH_Z_KOSSUROK_PROFILE_MIGRATION_KEY, '1');
     }
     if (localStorage.getItem(COACH_T_MOSEBERG_PROFILE_MIGRATION_KEY) !== '1') {
       const savedCoach = profiles.find(coach => coach.name === 'T. Moseberg');
