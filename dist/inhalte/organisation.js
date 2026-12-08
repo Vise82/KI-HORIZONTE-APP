@@ -132,7 +132,7 @@ const ORGANISATION = {
       "profile": "",
       "location": "",
       "availability": "",
-      "image": ""
+      "image": "assets/M.Loch .JPG"
     },
     {
       "name": "A. Albers",
@@ -145,10 +145,10 @@ const ORGANISATION = {
     {
       "name": "A. Treitz",
       "horizon": "Unterricht",
-      "profile": "",
-      "location": "",
+      "profile": "Erst in diesem Schuljahr habe ich damit begonnen, KI gezielt zur Weiterentwicklung meines Unterrichts einzusetzen. Seitdem entdecke ich immer wieder neue Möglichkeiten, Unterricht zu planen, Materialien zu erstellen und eigene Ideen umzusetzen. Dabei bin ich selbst noch am Ausprobieren und Dazulernen. 😊\n\nBesonders diejenigen, die bisher wenig oder gar keine Erfahrungen mit KI gesammelt haben, möchte ich gerne an meinen bisherigen Erfahrungen teilhaben lassen und bei ihren ersten Schritten unterstützen. Sprecht mich bei Fragen einfach an!",
+      "location": "Coachraum",
       "availability": "",
-      "image": ""
+      "image": "assets/A. Treitz.jpg"
     },
     {
       "name": "Z. Kossurok",
@@ -199,7 +199,8 @@ const COACH_T_MOSEBERG_PROFILE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-t-moseberg-
 const COACH_A_KUBIK_RESTORE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-a-kubik-restore-v1`;
 const COACH_ADDITIONAL_PROFILES_MIGRATION_KEY = `${COACH_STORAGE_KEY}-additional-profiles-v1`;
 const COACH_M_LOCH_ICH_DENKE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-m-loch-ich-denke-v1`;
-const COACH_A_TREITZ_PROFILE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-a-treitz-profile-v1`;
+const COACH_M_LOCH_IMAGE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-m-loch-image-v1`;
+const COACH_A_TREITZ_PROFILE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-a-treitz-profile-v3`;
 const COACH_S_EGLER_PROFILE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-s-egler-profile-v1`;
 const COACH_Z_KOSSUROK_PROFILE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-z-kossurok-profile-v2`;
 const COACH_HORIZONTE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-horizonte-v1`;
@@ -245,6 +246,7 @@ function loadCoachProfiles() {
       localStorage.setItem(COACH_A_KUBIK_RESTORE_MIGRATION_KEY, '1');
       localStorage.setItem(COACH_ADDITIONAL_PROFILES_MIGRATION_KEY, '1');
       localStorage.setItem(COACH_M_LOCH_ICH_DENKE_MIGRATION_KEY, '1');
+      localStorage.setItem(COACH_M_LOCH_IMAGE_MIGRATION_KEY, '1');
       localStorage.setItem(COACH_A_TREITZ_PROFILE_MIGRATION_KEY, '1');
       localStorage.setItem(COACH_Z_KOSSUROK_PROFILE_MIGRATION_KEY, '1');
       localStorage.setItem(COACH_HORIZONTE_MIGRATION_KEY, '1');
@@ -350,12 +352,22 @@ function loadCoachProfiles() {
       localStorage.setItem(COACH_STORAGE_KEY, JSON.stringify({ coaches: profiles }));
       localStorage.setItem(COACH_M_LOCH_ICH_DENKE_MIGRATION_KEY, '1');
     }
+    if (localStorage.getItem(COACH_M_LOCH_IMAGE_MIGRATION_KEY) !== '1') {
+      const defaultCoach = defaults.find(coach => coach.name === 'M. Loch');
+      const savedCoach = profiles.find(coach => coach.name === 'M. Loch');
+      if (defaultCoach && savedCoach && !savedCoach.image.trim()) savedCoach.image = defaultCoach.image;
+      localStorage.setItem(COACH_STORAGE_KEY, JSON.stringify({ coaches: profiles }));
+      localStorage.setItem(COACH_M_LOCH_IMAGE_MIGRATION_KEY, '1');
+    }
     if (localStorage.getItem(COACH_A_TREITZ_PROFILE_MIGRATION_KEY) !== '1') {
       const newCoach = defaults.find(coach => coach.name === 'A. Treitz');
       const savedCoach = profiles.find(coach => coach.name === 'A. Treitz');
       const emptyIndex = profiles.findIndex(coach => !coach.name && !coach.profile && !coach.location && !coach.availability && !coach.image && !coach.horizon);
       if (newCoach && savedCoach) {
         if (!savedCoach.horizon) savedCoach.horizon = newCoach.horizon;
+        if (!savedCoach.profile.trim()) savedCoach.profile = newCoach.profile;
+        if (!savedCoach.image.trim()) savedCoach.image = newCoach.image;
+        if (!savedCoach.location.trim()) savedCoach.location = newCoach.location;
       } else if (newCoach && emptyIndex >= 0) {
         profiles[emptyIndex] = newCoach;
       }
