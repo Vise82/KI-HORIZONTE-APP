@@ -1,4 +1,4 @@
-# Coach-Anleitung / LERNEN · ICH DENKE
+# Coach-Anleitung / GEMEINSAMER EINSTIEG · ICH DENKE
 
 C01 · „Was ist hier passiert?“ | Fassung 01 | Stand: 16.09.2026
 
@@ -12,7 +12,7 @@ Leitgedanke: Wenn eine Denkleistung gelernt werden soll, darf die KI sie nicht e
 
 ## 2. Einordnung und Rahmen
 
-- Gemeinsamer Einstieg in LERNEN, in Raum 5b.
+- Gemeinsamer Einstieg, in Raum 5b.
 
 - Individuelle Fallbearbeitung; gemeinsame kurze Positionierung und Aufdeckung. Keine verpflichtende Gruppenarbeit und keine lange Diskussion.
 

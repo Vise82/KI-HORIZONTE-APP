@@ -2,12 +2,18 @@ const ORGANISATION = {
   "rooms": [
     [
       "5b",
-      "Entdeckerraum",
-      "LERNEN · gemeinsamer Einstieg",
+      "",
+      "Gemeinsamer Einstieg",
       ""
     ],
     [
-      "5c & 7c",
+      "5c",
+      "Entdeckerraum",
+      "LERNEN",
+      ""
+    ],
+    [
+      "7c",
       "Denkexpedition",
       "LERNEN",
       ""
@@ -117,10 +123,10 @@ const ORGANISATION = {
     {
       "name": "S. Schön",
       "horizon": "Unterricht",
-      "profile": "",
-      "location": "",
+      "profile": "Ich nutze KI bei der Unterrichtsvorbereitung, vom ersten Einstieg bis zur Kursarbeit. Ich erstelle damit Übungsaufgaben und passende Lösungen, sammle Ideen für Einstiege und probiere aus, wie sich ein Thema mit der Lebenswelt meiner Schülerinnen und Schüler verbinden lässt. Wenn ein Beispiel zu konstruiert wirkt, lasse ich den Realitätsbezug prüfen oder übertrage die Aufgabe in einen anderen Kontext.\n\nAuch bei der Planung größerer Unterrichtsreihen hilft mir KI. Ich lasse mir verschiedene Reihenfolgen für die Lehrplaninhalte vorschlagen und schaue, welche Themen gut aufeinander aufbauen. So bekommt die Reihe einen roten Faden, dem auch meine Schülerinnen und Schüler folgen können.\n\nBevor ich eine Kursarbeit schreiben lasse, gehe ich sie mit KI noch einmal durch. So fallen mir unklare Formulierungen oder mögliche Stolperstellen frühzeitig auf. Außerdem lasse ich mir einen Entwurf für den Erwartungshorizont erstellen. Dadurch kann ich schon vor der Arbeit prüfen, ob Aufgabenstellung, erwartete Lösungswege und Punkteverteilung zusammenpassen.",
+      "location": "Coachraum",
       "availability": "",
-      "image": ""
+      "image": "assets/S. Schön.JPG"
     },
     {
       "name": "M. Loch",
@@ -200,6 +206,7 @@ const COACH_M_LOCH_PROFILE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-m-loch-profile-
 const COACH_A_TREITZ_PROFILE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-a-treitz-profile-v3`;
 const COACH_S_EGLER_PROFILE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-s-egler-profile-v1`;
 const COACH_Z_KOSSUROK_PROFILE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-z-kossurok-profile-v2`;
+const COACH_S_SCHOEN_IMAGE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-s-schoen-image-v3`;
 const COACH_HORIZONTE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-horizonte-v1`;
 const COACH_HORIZONTE_LINK_MIGRATION_KEY = `${COACH_STORAGE_KEY}-horizonte-link-v1`;
 
@@ -349,6 +356,15 @@ function loadCoachProfiles() {
       }
       localStorage.setItem(COACH_STORAGE_KEY, JSON.stringify({ coaches: profiles }));
       localStorage.setItem(COACH_ADDITIONAL_PROFILES_MIGRATION_KEY, '1');
+    }
+    if (localStorage.getItem(COACH_S_SCHOEN_IMAGE_MIGRATION_KEY) !== '1') {
+      const defaultCoach = defaults.find(coach => coach.name === 'S. Schön');
+      const savedCoach = profiles.find(coach => coach.name === 'S. Schön');
+      if (defaultCoach && savedCoach && !savedCoach.image.trim()) savedCoach.image = defaultCoach.image;
+      if (defaultCoach && savedCoach && !savedCoach.profile.trim()) savedCoach.profile = defaultCoach.profile;
+      if (defaultCoach && savedCoach && !savedCoach.location.trim()) savedCoach.location = defaultCoach.location;
+      localStorage.setItem(COACH_STORAGE_KEY, JSON.stringify({ coaches: profiles }));
+      localStorage.setItem(COACH_S_SCHOEN_IMAGE_MIGRATION_KEY, '1');
     }
     if (localStorage.getItem(COACH_M_LOCH_ICH_DENKE_MIGRATION_KEY) !== '1') {
       const defaultCoach = defaults.find(coach => coach.name === 'M. Loch');
