@@ -74,15 +74,11 @@ const ORGANISATION = {
     },
     {
       "title": "Weiterarbeiten & Fertigstellen · Coachzeit",
-      "time": ""
-    },
-    {
-      "title": "KI-HORIZONTE-Marktplatz",
-      "time": ""
+      "time": "13:30–15:00 Uhr"
     },
     {
       "title": "Gemeinsamer Abschluss",
-      "time": ""
+      "time": "15:00 Uhr"
     }
   ],
   "coaches": [
@@ -129,7 +125,7 @@ const ORGANISATION = {
     {
       "name": "M. Loch",
       "horizon": "Unterricht · Prüfen · LERNEN · ICH DENKE",
-      "profile": "",
+      "profile": "Ich beschäftige mich gerne mit den vielfältigen Möglichkeiten, die KI für unseren Schulalltag bietet, und setze sie bereits aktiv in meinem Unterricht in Englisch und Biologie ein. Dabei nutze ich unter anderem die KI-App FellowFish und probiere gerne neue Anwendungen und Funktionen aus.\n\nBesonders spannend finde ich es, KI zur Entwicklung von Lernmaterialien, zur Erstellung von Prüfungen und zur kreativen Gestaltung von Unterricht einzusetzen. Auch die Möglichkeiten, Schülerinnen und Schüler mithilfe von KI individuell beim Lernen und bei der Prüfungsvorbereitung zu unterstützen, interessieren mich sehr.\n\nIch arbeite gerne mit KI, bin neugierig auf neue Entwicklungen und freue mich darauf, weitere Einsatzmöglichkeiten kennenzulernen und auszuprobieren.\n\nDabei ist mir besonders wichtig, KI sinnvoll und gewinnbringend in den Schulalltag zu integrieren. Für neue Ideen, Fragen und einen kollegialen Austausch bin ich jederzeit offen.\n\nSprecht mich gerne an – ich freue mich darauf, gemeinsam neue Möglichkeiten zu entdecken und auszuprobieren!",
       "location": "",
       "availability": "",
       "image": "assets/M.Loch .JPG"
@@ -200,6 +196,7 @@ const COACH_A_KUBIK_RESTORE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-a-kubik-restor
 const COACH_ADDITIONAL_PROFILES_MIGRATION_KEY = `${COACH_STORAGE_KEY}-additional-profiles-v1`;
 const COACH_M_LOCH_ICH_DENKE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-m-loch-ich-denke-v1`;
 const COACH_M_LOCH_IMAGE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-m-loch-image-v1`;
+const COACH_M_LOCH_PROFILE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-m-loch-profile-v1`;
 const COACH_A_TREITZ_PROFILE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-a-treitz-profile-v3`;
 const COACH_S_EGLER_PROFILE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-s-egler-profile-v1`;
 const COACH_Z_KOSSUROK_PROFILE_MIGRATION_KEY = `${COACH_STORAGE_KEY}-z-kossurok-profile-v2`;
@@ -247,6 +244,7 @@ function loadCoachProfiles() {
       localStorage.setItem(COACH_ADDITIONAL_PROFILES_MIGRATION_KEY, '1');
       localStorage.setItem(COACH_M_LOCH_ICH_DENKE_MIGRATION_KEY, '1');
       localStorage.setItem(COACH_M_LOCH_IMAGE_MIGRATION_KEY, '1');
+      localStorage.setItem(COACH_M_LOCH_PROFILE_MIGRATION_KEY, '1');
       localStorage.setItem(COACH_A_TREITZ_PROFILE_MIGRATION_KEY, '1');
       localStorage.setItem(COACH_Z_KOSSUROK_PROFILE_MIGRATION_KEY, '1');
       localStorage.setItem(COACH_HORIZONTE_MIGRATION_KEY, '1');
@@ -254,6 +252,13 @@ function loadCoachProfiles() {
       return defaults;
     }
     const profiles = normalizeCoachProfiles(JSON.parse(raw));
+    if (localStorage.getItem(COACH_M_LOCH_PROFILE_MIGRATION_KEY) !== '1') {
+      const defaultCoach = defaults.find(coach => coach.name === 'M. Loch');
+      const savedCoach = profiles.find(coach => coach.name === 'M. Loch');
+      if (defaultCoach && savedCoach && !savedCoach.profile.trim()) savedCoach.profile = defaultCoach.profile;
+      localStorage.setItem(COACH_STORAGE_KEY, JSON.stringify({ coaches: profiles }));
+      localStorage.setItem(COACH_M_LOCH_PROFILE_MIGRATION_KEY, '1');
+    }
     if (localStorage.getItem(COACH_ROOM_6A_MIGRATION_KEY) !== '1') {
       for (const profile of profiles) {
         if (profile.location === 'Coachraum') profile.location = 'Coachraum 6a';
