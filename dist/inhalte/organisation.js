@@ -139,7 +139,7 @@ const ORGANISATION = {
     {
       "name": "A. Albers",
       "horizon": "Unterricht",
-      "profile": "",
+      "profile": "An einem Beispiel aus dem Physikunterricht zeige ich, wie ich mit KI eine interaktive Übungsaufgabe erstelle und in Moodle bereitstelle. Als HTML-Seite können die Schülerinnen und Schüler die Aufgabe direkt in Moodle öffnen und bearbeiten. Als SCORM-Paket kann dieselbe Aufgabe zusätzlich den Bearbeitungsstand oder erreichte Punkte an Moodle zurückmelden.",
       "location": "",
       "availability": "",
       "image": ""
